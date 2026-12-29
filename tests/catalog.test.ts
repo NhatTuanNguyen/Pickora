@@ -1,3 +1,4 @@
+import {parseComparisonIds,comparisonPath} from "../src/lib/comparison-link.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { filterProducts, normalizeVietnamese, safeAffiliateUrl, toggleSelection, productLink, hasEvidence, safeSourceUrl, validCheckedOn, type Product } from "../src/lib/catalog-types.ts";
@@ -25,3 +26,10 @@ test("editor validation maps errors to the correct visible fields",async()=>{con
 
 test("comparison uses only source-backed specs, normalizes labels and shows missing information",async()=>{const {comparisonSpecRows,todayVietnam}=await import("../src/lib/catalog-types.ts");const k2=data.find(p=>p.id==="keychron-k2-v2-hot-swap")!,v1=data.find(p=>p.id==="keychron-v1-max")!;const rows=comparisonSpecRows([k2,v1,data[0]]);assert.deepEqual(rows.find(r=>r.label==="Bố cục")?.values,["75%","75%",null]);assert.ok(rows.find(r=>r.label==="Kết nối")?.values[1]?.includes("2.4 GHz"));assert.equal(todayVietnam(new Date("2026-12-28T18:00:00Z")),"2026-12-29");assert.equal(validCheckedOn("2026-12-29",new Date("2026-12-28T18:00:00Z")),true);const noSource={...data[0],specs:[{label:"Bố cục",value:"75%"}]};assert.equal(productSchema.safeParse(noSource).success,false);assert.equal(productSchema.safeParse({...k2,specs:[{label:"Kết nối",value:"Dây"},{label:"ket noi",value:"Bluetooth"}]}).success,false)});
 test("spec editor parses colon-separated pairs without dropping colons in values",async()=>{const {parseSpecsInput}=await import("../src/lib/admin-editor.ts");assert.deepEqual(parseSpecsInput("Kết nối: USB-C: 1 cổng\n\nBố cục: 75%"),[{label:"Kết nối",value:"USB-C: 1 cổng"},{label:"Bố cục",value:"75%"}]);assert.equal(parseSpecsInput("Sai định dạng"),null)});
+
+test("shareable comparison slugs are sanitized, ordered, unique and bounded",()=>{
+ assert.deepEqual(parseComparisonIds("hub,hub,../admin,chuot,ban-phim,den"),["hub","chuot","ban-phim"]);
+ assert.deepEqual(parseComparisonIds(["hub","chuot"]),[]);
+ assert.deepEqual(parseComparisonIds("a".repeat(701)),[]);
+ assert.equal(comparisonPath(["hub","chuot","hub"]),"/so-sanh?ids=hub%2Cchuot");
+});

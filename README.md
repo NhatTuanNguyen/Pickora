@@ -53,8 +53,12 @@ Import repo Pickora vào một project Vercel mới (không phải ViVu). Framew
 - Site có disclosure, metadata, canonical, sitemap, robots và các trang danh mục có URL riêng, hướng dẫn lựa chọn và bài liên quan. Default noindex. Xem `docs/product-roadmap.md`.
 
 ## Quyền riêng tư
-Khách đọc/so sánh không cần login, không lưu thông tin cá nhân. Danh sách đã lưu lưu localStorage (tối đa 30 mục), lựa chọn so sánh lưu sessionStorage (tối đa 3), không gửi lên server. Admin quản trị có session cookie Supabase, role server và policy DB. Không có analytics bên thứ ba hay tracking cá nhân trong MVP.
+Khách đọc/so sánh không cần login, không lưu thông tin cá nhân. Danh sách đã lưu lưu localStorage (tối đa 30 mục), lựa chọn so sánh lưu sessionStorage (tối đa 3); chỉ slug sản phẩm được gửi khi mở liên kết chia sẻ. Admin quản trị có session cookie Supabase, role server và policy DB. Không có analytics bên thứ ba hay tracking cá nhân trong MVP.
 
 ### Quản lý danh mục
 
 Tại `/admin`, chọn Sản phẩm hoặc Bài viết để chuyển nhóm nội dung không tải lại trang. Dùng ô tìm kiếm không phân biệt dấu tiếng Việt và bộ lọc để xử lý bản nháp, nội dung chưa có nguồn, link affiliate hoặc ảnh thật. Các thống kê là số mục hiện có, không phải lượt xem hoặc doanh thu. Thay đổi trạng thái từ phiên cũ sẽ bị từ chối để tránh ghi đè phiên bản mới.
+
+### Chia sẻ bảng so sánh
+
+Chọn 2–3 mục tại danh mục hoặc danh sách đã lưu, mở bảng so sánh và sao chép/chia sẻ liên kết. Liên kết chỉ chứa slug các sản phẩm công khai. Nếu một sản phẩm không còn xuất bản, bảng hiển thị cảnh báo và không làm thay đổi danh sách đã lưu ở thiết bị nhận.
