@@ -1,5 +1,6 @@
 export const CATEGORIES = ["Bàn phím & chuột", "Góc làm việc", "Kết nối & sạc", "Âm thanh"] as const;
 export type Category = typeof CATEGORIES[number];
+export interface Evidence { sourceUrl:string; sourceLabel:string; checkedOn:string; }
 export interface Product {
   id: string;
   name: string;
@@ -15,6 +16,7 @@ export interface Product {
   icon: string;
   image: string;
   affiliateUrl?: string | null;
+  evidence?: Evidence | null;
 }
 export interface Article {
   id: string;
@@ -42,7 +44,21 @@ export function safeAffiliateUrl(url:string|null|undefined):string|null{
     return host==="shopee.vn"||host.endsWith(".shopee.vn")||host==="shope.ee"||host.endsWith(".shope.ee")?u.href:null;
   }catch{return null;}
 }
+export function safeSourceUrl(url:string|null|undefined):string|null{
+  if(!url)return null;
+  try {const u=new URL(url);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&u.hostname.includes(".")?u.href:null;}catch{return null;}
+}
+export function validCheckedOn(value:string){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const time=Date.parse(value+"T00:00:00Z");
+  return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value&&value<=new Date().toISOString().slice(0,10);
+}
+export function hasEvidence(product:Product):boolean{
+ const e=product.evidence;
+ return Boolean(e&&typeof e.sourceLabel==="string"&&e.sourceLabel.trim()&&safeSourceUrl(e.sourceUrl)&&validCheckedOn(e.checkedOn));
+}
+export const formatCheckedOn=(value:string)=>value.split("-").reverse().join("/");
 export function productLink(product:Product){
-  const affiliate=safeAffiliateUrl(product.affiliateUrl);
+  const affiliate=hasEvidence(product)?safeAffiliateUrl(product.affiliateUrl):null;
   return {url:affiliate??"https://shopee.vn/search?keyword="+encodeURIComponent(product.query),affiliate:!!affiliate};
 }

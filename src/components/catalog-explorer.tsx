@@ -4,14 +4,15 @@ import Link from "next/link";
 import { Check, ChevronDown, Search, SlidersHorizontal, X, Scale, PackageOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CATEGORIES, filterProducts, toggleSelection, type Category, type Product } from "@/lib/catalog-types";
+import { CATEGORIES, filterProducts, toggleSelection,hasEvidence, type Category, type Product } from "@/lib/catalog-types";
 import { ProductCard } from "./product-card";
 export function CatalogExplorer({products}:{products:Product[]}){
  const [query,setQuery]=useState("");
  const [category,setCategory]=useState<Category|"Tất cả">("Tất cả");
  const [chosen,setChosen]=useState<string[]>([]);
+ const [verifiedOnly,setVerifiedOnly]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
- const result=useMemo(()=>filterProducts(products,query,category),[products,query,category]);
+ const result=useMemo(()=>filterProducts(products,query,category).filter(p=>!verifiedOnly||hasEvidence(p)),[products,query,category,verifiedOnly]);
  const picks=chosen.map(id=>products.find(p=>p.id===id)).filter((p):p is Product=>Boolean(p));
  return <section id="catalog" aria-labelledby="catalog-title" className="scroll-mt-32 py-12 sm:py-16">
  <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
@@ -23,9 +24,10 @@ export function CatalogExplorer({products}:{products:Product[]}){
   <SlidersHorizontal size={18} className="mx-1 shrink-0 text-subtle"/>
   {(["Tất cả",...CATEGORIES] as const).map(c=><button key={c} type="button" aria-pressed={category===c} onClick={()=>setCategory(c)} className={"min-h-10 shrink-0 rounded-lg px-3 text-xs font-semibold transition-colors sm:px-4 sm:text-sm "+(category===c?"bg-ink text-white":"bg-muted text-subtle hover:text-ink")}>{c}</button>)}
  </div>
+ <label className="mt-3 flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={verifiedOnly} onChange={e=>setVerifiedOnly(e.target.checked)}/>Chỉ mẫu có nguồn thông tin</label>
  <div className="mt-3 flex justify-between gap-4 border-t border-line pt-3 text-xs text-subtle"><span aria-live="polite">{result.length} kết quả</span><span className="text-right">Giá là ngân sách dự kiến, cần kiểm tra tại shop.</span></div></div>
  {result.length?<div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">{result.map(p=><ProductCard key={p.id} product={p} selected={chosen.includes(p.id)} disabled={chosen.length===3} onToggle={()=>setChosen(v=>toggleSelection(v,p.id))}/>)}</div>:
-  <div className="my-4 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-white p-10 text-center"><PackageOpen size={36} className="text-subtle"/><h3 className="text-lg font-bold">Không tìm thấy phụ kiện</h3><p className="text-sm text-subtle">Thử từ khóa ngắn hơn hoặc đổi danh mục.</p><Button variant="outline" onClick={()=>{setQuery("");setCategory("Tất cả")}}>Xóa bộ lọc</Button></div>}
+  <div className="my-4 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-white p-10 text-center"><PackageOpen size={36} className="text-subtle"/><h3 className="text-lg font-bold">Không tìm thấy phụ kiện</h3><p className="text-sm text-subtle">Thử từ khóa ngắn hơn hoặc đổi danh mục.</p><Button variant="outline" onClick={()=>{setQuery("");setCategory("Tất cả");setVerifiedOnly(false)}}>Xóa bộ lọc</Button></div>}
  {picks.length>0&&<aside className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-24px)] max-w-xl -translate-x-1/2 items-center gap-2 rounded-2xl border border-line bg-white p-3 shadow-2xl sm:gap-3 sm:p-4">
   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-accent"><Scale size={20}/></span><div className="flex-1"><p className="text-sm font-bold">{picks.length}/3 đã chọn</p><p className="text-xs text-subtle">So sánh tiêu chí</p></div><Button variant="ghost" size="sm" onClick={()=>setChosen([])}>Bỏ chọn</Button><Button variant="accent" disabled={picks.length<2} onClick={()=>dialog.current?.showModal()}>So sánh</Button></aside>}
  <dialog ref={dialog} aria-labelledby="compare-title" onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}} className="m-auto max-h-[90dvh] w-[calc(100%-24px)] max-w-5xl overflow-auto rounded-2xl border border-line bg-white p-4 shadow-2xl backdrop:bg-ink/60 sm:p-6">
@@ -36,7 +38,7 @@ export function CatalogExplorer({products}:{products:Product[]}){
     <tr className="border-b border-line"><th scope="row" className="p-3 align-top">Kiểm tra</th>{picks.map(p=><td key={p.id} className="p-3 align-top"><ul className="space-y-2">{p.checks.map(c=><li key={c} className="flex gap-2"><Check className="shrink-0 text-accent" size={15}/><span>{c}</span></li>)}</ul></td>)}</tr>
     <tr className="border-b border-line"><th scope="row" className="p-3 align-top">Cân nhắc</th>{picks.map(p=><td key={p.id} className="p-3 align-top text-subtle">{p.trade}</td>)}</tr>
     <tr><th scope="row" className="p-3">Chi tiết</th>{picks.map(p=><td key={p.id} className="p-3"><Link onClick={()=>dialog.current?.close()} className="font-bold text-accent underline" href={"/san-pham/"+p.id}>Xem hướng dẫn</Link></td>)}</tr>
-   </tbody></table></div><p className="mt-4 flex items-center gap-2 text-xs text-subtle"><ChevronDown size={15}/>Bảng minh họa chủng loại, không phải đánh giá mẫu sản phẩm cụ thể.</p>
+   </tbody></table></div><p className="mt-4 flex items-center gap-2 text-xs text-subtle"><ChevronDown size={15}/>So sánh theo dữ liệu hiện có; chưa phải kiểm thử thực tế hoặc giá trực tiếp.</p>
  </dialog>
  </section>
 }

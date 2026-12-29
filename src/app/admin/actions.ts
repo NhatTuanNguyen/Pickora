@@ -26,8 +26,10 @@ export async function saveProduct(existingId:string,form:FormData){
  const path=savePath("san-pham",existingId);
  const link=value(form,"affiliateUrl");
  if(link&&!safeAffiliateUrl(link))redirect(errorUrl(path,"Link affiliate không hợp lệ. Chỉ sử dụng HTTPS Shopee."));
- const data=productSchema.safeParse({id:existingId==="new"?value(form,"id"):existingId,name:value(form,"name"),category:value(form,"category"),tag:value(form,"tag"),budget:value(form,"budget"),description:value(form,"description"),for:value(form,"for"),checks:value(form,"checks").split(/\r?\n/).map(s=>s.trim()).filter(Boolean),trade:value(form,"trade"),query:value(form,"query"),color:"#dce3f0",icon:"product",image:value(form,"image"),affiliateUrl:safeAffiliateUrl(link)});
- if(!data.success)redirect(errorUrl(path,"Kiểm tra lại các trường bắt buộc, độ dài, slug và liên kết."));
+ const sourceUrl=value(form,"sourceUrl"),sourceLabel=value(form,"sourceLabel"),checkedOn=value(form,"checkedOn");
+ const evidence=sourceUrl||sourceLabel||checkedOn?{sourceUrl,sourceLabel,checkedOn}:null;
+ const data=productSchema.safeParse({id:existingId==="new"?value(form,"id"):existingId,name:value(form,"name"),category:value(form,"category"),tag:value(form,"tag"),budget:value(form,"budget"),description:value(form,"description"),for:value(form,"for"),checks:value(form,"checks").split(/\r?\n/).map(s=>s.trim()).filter(Boolean),trade:value(form,"trade"),query:value(form,"query"),color:"#dce3f0",icon:"product",image:value(form,"image"),affiliateUrl:safeAffiliateUrl(link),evidence});
+ if(!data.success)redirect(errorUrl(path,"Kiểm tra lại các trường bắt buộc, độ dài, slug, nguồn, ngày kiểm chứng và liên kết (affiliate cần có nguồn)."));
  const row={id:data.data.id,payload:data.data,published:form.get("published")==="on",updated_at:new Date().toISOString()};
  const result=existingId==="new"?await client.from("products").insert(row):await client.from("products").update(row).eq("id",existingId).eq("updated_at",value(form,"version")).select("id").single();
  if(result.error)redirect(errorUrl(path,existingId==="new"?"Không thể tạo. Slug có thể đã tồn tại.":"Không thể lưu. Dữ liệu có thể đã bị chỉnh sửa; tải lại trước khi lưu."));

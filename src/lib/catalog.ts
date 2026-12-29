@@ -1,4 +1,6 @@
 import "server-only";
+import { cache } from "react";
+import { productSchema,articleSchema } from "@/lib/validation";
 import { createClient } from "@supabase/supabase-js";
 import products from "@/data/products.json";
 import articles from "@/data/articles.json";
@@ -8,7 +10,7 @@ import { supabaseUrl,supabaseKey,isSupabaseConfigured } from "@/lib/config";
 const sampleProducts=products as Product[];
 const sampleArticles=articles as Article[];
 export type Catalog={products:Product[];articles:Article[];demo:boolean};
-export async function getCatalog():Promise<Catalog>{
+export const getCatalog=cache(async ():Promise<Catalog>=>{
   if(!isSupabaseConfigured)return {products:sampleProducts,articles:sampleArticles,demo:true};
   const client=createClient(supabaseUrl!,supabaseKey!,{
     auth:{persistSession:false,autoRefreshToken:false},
@@ -19,7 +21,10 @@ export async function getCatalog():Promise<Catalog>{
     client.from("articles").select("payload").eq("published",true).order("sort_order").order("id")
   ]);
   if(p.error||a.error)throw new Error("Không thể tải danh mục. Vui lòng thử lại.");
-  return {products:(p.data??[]).map(row=>row.payload as Product),articles:(a.data??[]).map(row=>row.payload as Article),demo:false};
-}
+  const products=(p.data??[]).flatMap(row=>{const result=productSchema.safeParse(row.payload);return result.success?[result.data]:[]});
+  const articles=(a.data??[]).flatMap(row=>{const result=articleSchema.safeParse(row.payload);return result.success?[result.data]:[]});
+  if(products.length!==(p.data??[]).length||articles.length!==(a.data??[]).length)console.warn("Pickora: malformed published catalog rows skipped.");
+  return {products,articles,demo:false};
+});
 export const getDemoProductIds=()=>sampleProducts.map(p=>p.id);
 export const getDemoArticleIds=()=>sampleArticles.map(a=>a.id);

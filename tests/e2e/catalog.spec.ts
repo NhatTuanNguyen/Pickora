@@ -2,14 +2,14 @@ import { test,expect } from "@playwright/test";
 test("search, filters, empty state, compare and detail",async({page})=>{
  await page.goto("/");
  await expect(page.getByRole("heading",{name:/Chọn đúng/})).toBeVisible();
- await expect(page.getByText("8 kết quả")).toBeVisible();
+ await expect(page.getByText("11 kết quả")).toBeVisible();
  await page.getByRole("searchbox",{name:"Tìm phụ kiện"}).fill("den ban");
  await expect(page.getByRole("heading",{name:"Đèn bàn hoặc đèn màn hình"})).toBeVisible();
  await page.getByRole("searchbox").fill("zzzz");
  await expect(page.getByRole("heading",{name:"Không tìm thấy phụ kiện"})).toBeVisible();
  await page.getByRole("button",{name:"Xóa bộ lọc"}).click();
  await page.getByRole("button",{name:"Kết nối & sạc",exact:true}).click();
- await expect(page.getByText("2 kết quả")).toBeVisible();
+ await expect(page.getByText("3 kết quả")).toBeVisible();
  await page.getByRole("button",{name:"So sánh Hub USB-C đa cổng"}).click();
  await page.getByRole("button",{name:"So sánh Bộ sạc đa cổng USB-C"}).click();
  await page.getByRole("button",{name:"So sánh",exact:true}).click();
@@ -33,3 +33,5 @@ test("no horizontal overflow",async({page})=>{
  await page.goto("/");await expect(page.getByRole("heading",{name:/Chọn đúng/})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+
+test("verified product discovery, source and disclosure",async({page})=>{await page.goto("/");await page.getByRole("checkbox",{name:"Chỉ mẫu có nguồn thông tin"}).check();await expect(page.getByText("3 kết quả")).toBeVisible();await page.getByRole("link",{name:"Anker 555 USB-C Hub (A8383)",exact:true}).click();await expect(page.getByRole("heading",{name:"Nguồn thông tin"})).toBeVisible();await expect(page.getByRole("link",{name:"Anker — trang sản phẩm"})).toHaveAttribute("href","https://www.anker.com/products/a8383");await expect(page.getByText(/chưa có mã affiliate/i)).toBeVisible()});
