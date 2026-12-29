@@ -26,8 +26,8 @@ export default async function Admin({searchParams}:{searchParams:Promise<{error?
   return {id:r.id,name:a.title,category:a.category,published:r.published,updatedAt:r.updated_at};
  });
  const {error,success,tab}=await searchParams;
- return <main id="main" className="mx-auto max-w-7xl px-4 py-7 sm:px-8">
- <header className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-accent">Pickora Admin</p><h1 className="mt-1 text-3xl font-bold sm:text-4xl">Quản lý nội dung</h1><p className="mt-1 text-sm text-subtle">{state.user.email}</p></div><form action={signOut}><Button variant="outline"><LogOut size={17}/>Đăng xuất</Button></form></header>
+ return <main id="main" className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-7">
+ <header className="flex items-center justify-between gap-3"><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-widest text-accent">Pickora Admin</p><h1 className="mt-1 text-2xl font-bold sm:text-4xl">Quản lý nội dung</h1><p className="mt-1 truncate text-sm text-subtle">{state.user.email}</p></div><form action={signOut} className="shrink-0"><Button variant="outline" className="px-3 sm:px-4" aria-label="Đăng xuất"><LogOut size={17}/><span className="hidden sm:inline">Đăng xuất</span></Button></form></header>
  {error&&<p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}{success&&<p role="status" className="mt-4 rounded-xl bg-green-50 p-3 text-sm text-green-800">Đã lưu thay đổi.</p>}
  <CatalogWorkspace products={products} articles={articles} initialTab={tab==="articles"||success==="article"?"articles":"products"}/>
  </main>
