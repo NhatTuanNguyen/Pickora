@@ -166,3 +166,18 @@ test("setup planner lets readers tailor a bundle and save only chosen products",
  await expect(page.getByRole("heading",{name:"Giá đỡ laptop điều chỉnh",exact:true})).toBeVisible();
  await expect(page.getByRole("heading",{name:"BenQ ScreenBar Halo 2",exact:true})).toHaveCount(0);
 });
+
+
+test("public and admin pages send safe browser headers",async({page})=>{
+ const home=await page.goto("/");
+ const headers=home!.headers();
+ expect(headers["x-content-type-options"]).toBe("nosniff");
+ expect(headers["x-frame-options"]).toBe("DENY");
+ expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+ expect(headers["permissions-policy"]).toContain("camera=()");
+ expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+ expect(headers["x-powered-by"]).toBeUndefined();
+ const admin=await page.goto("/admin");
+ expect(admin!.headers()["cache-control"]).toContain("no-store");
+ expect(admin!.headers()["x-robots-tag"]).toContain("noindex");
+});

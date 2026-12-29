@@ -1,5 +1,6 @@
 // Test-only local HTTP fixture. No hosted Supabase credentials or real accounts.
 import http from "node:http";
+import {createHmac} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import sharp from "sharp";
 const testPassword="fixture-only-password";
@@ -8,8 +9,23 @@ const users={
  "reader@example.test":{id:"00000000-0000-4000-8000-000000000002",email:"reader@example.test",aud:"authenticated",role:"authenticated",app_metadata:{provider:"email",providers:["email"]},user_metadata:{},created_at:"2026-01-01T00:00:00Z",identities:[]}
 };
 const encode=value=>Buffer.from(JSON.stringify(value)).toString("base64url");
-function getUser(req){try{const token=String(req.headers.authorization??"").replace(/^Bearer /,"");const {sub}=JSON.parse(Buffer.from(token.split(".")[1],"base64url").toString());return Object.values(users).find(u=>u.id===sub)??null}catch{return null}}
-function session(user){const exp=Math.floor(Date.now()/1000)+3600;return {access_token:encode({alg:"HS256",typ:"JWT"})+"."+encode({sub:user.id,aud:"authenticated",role:"authenticated",exp})+".fixture-signature",token_type:"bearer",expires_in:3600,expires_at:exp,refresh_token:"fixture-refresh-"+user.id,user}}
+const fixtureSigningKey="fixture-only-signing-key";
+const sign=input=>createHmac("sha256",fixtureSigningKey).update(input).digest("base64url");
+function getUser(req){
+ try{
+  const token=String(req.headers.authorization??"").replace(/^Bearer /,"");
+  const [header,payload,signature]=token.split(".");
+  if(!header||!payload||!signature||signature!==sign(header+"."+payload))return null;
+  const {sub,exp,aud}=JSON.parse(Buffer.from(payload,"base64url").toString());
+  if(aud!=="authenticated"||exp<=Math.floor(Date.now()/1000))return null;
+  return Object.values(users).find(u=>u.id===sub)??null;
+ }catch{return null}
+}
+function session(user){
+ const exp=Math.floor(Date.now()/1000)+3600;
+ const token=encode({alg:"HS256",typ:"JWT"})+"."+encode({sub:user.id,email:user.email,aud:"authenticated",role:"authenticated",exp});
+ return {access_token:token+"."+sign(token),token_type:"bearer",expires_in:3600,expires_at:exp,refresh_token:"fixture-refresh-"+user.id,user};
+}
 const send=(res,code,body)=>{res.writeHead(code,{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"});res.end(body===undefined?"":JSON.stringify(body))};
 const body=async(req)=>{const data=[];for await(const c of req)data.push(c);return Buffer.concat(data)};
 const json=async(req)=>JSON.parse((await body(req)).toString()||"{}");
