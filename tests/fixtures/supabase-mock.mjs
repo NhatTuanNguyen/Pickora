@@ -26,7 +26,7 @@ function session(user){
  const token=encode({alg:"HS256",typ:"JWT"})+"."+encode({sub:user.id,email:user.email,aud:"authenticated",role:"authenticated",exp});
  return {access_token:token+"."+sign(token),token_type:"bearer",expires_in:3600,expires_at:exp,refresh_token:"fixture-refresh-"+user.id,user};
 }
-const send=(res,code,body)=>{res.writeHead(code,{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"});res.end(body===undefined?"":JSON.stringify(body))};
+const send=(res,code,body,headers={})=>{res.writeHead(code,{"Content-Type":"application/json","Access-Control-Allow-Origin":"*",...headers});res.end(body===undefined?"":JSON.stringify(body))};
 const body=async(req)=>{const data=[];for await(const c of req)data.push(c);return Buffer.concat(data)};
 const json=async(req)=>JSON.parse((await body(req)).toString()||"{}");
 const stripEq=value=>value?.startsWith("eq.")?value.slice(3):undefined;
@@ -57,9 +57,11 @@ export async function createMock(port){
     const ids=inFilter?.startsWith("in.(")&&inFilter.endsWith(")")?inFilter.slice(4,-1).split(",").map(v=>v.replace(/^"|"$/g,"")):null;
     const matches=row=>(!ids||ids.includes(row.id))&&(!id||row.id===id)&&(!published||String(row.published)===published)&&(!version||row.updated_at===version);
     if(method==="GET"){
-     const output=rows.filter(row=>matches(row)&&(admin||row.published)).sort((a,b)=>a.sort_order-b.sort_order||a.id.localeCompare(b.id));
+     const filtered=rows.filter(row=>matches(row)&&(admin||row.published)).sort((a,b)=>url.searchParams.get("order")==="id.asc"?a.id.localeCompare(b.id):a.sort_order-b.sort_order||a.id.localeCompare(b.id));
+     const offset=Number(url.searchParams.get("offset")??0),limit=Number(url.searchParams.get("limit")??filtered.length);
+     const output=filtered.slice(offset,offset+limit);
      if(String(req.headers.accept).includes("vnd.pgrst.object"))return output.length===1?send(res,200,output[0]):send(res,406,{code:"PGRST116",message:"No single row"});
-     return send(res,200,output);
+     return send(res,200,output,String(req.headers.prefer).includes("count=exact")?{"Content-Range":output.length?offset+"-"+(offset+output.length-1)+"/"+filtered.length:"*/"+filtered.length}:{});
     }
     if(!admin)return send(res,403,{message:"RLS denied"});
     if(method==="POST"){

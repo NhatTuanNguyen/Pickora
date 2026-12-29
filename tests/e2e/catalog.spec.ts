@@ -180,4 +180,6 @@ test("public and admin pages send safe browser headers",async({page})=>{
  const admin=await page.goto("/admin");
  expect(admin!.headers()["cache-control"]).toContain("no-store");
  expect(admin!.headers()["x-robots-tag"]).toContain("noindex");
+ const exportResponse=await page.request.get("/admin/xuat-du-lieu");
+ expect(exportResponse.status()).toBe(503);
 });
