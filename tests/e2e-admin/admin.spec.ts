@@ -1,0 +1,47 @@
+import {test,expect} from "@playwright/test";
+import sharp from "sharp";
+const password="fixture-only-password";
+async function login(page:import("@playwright/test").Page,email:string){
+ await page.goto("/admin");
+ await expect(page.getByRole("heading",{name:"Đăng nhập"})).toBeVisible();
+ await page.getByLabel("Email").fill(email);
+ await page.getByLabel("Mật khẩu").fill(password);
+ await page.getByRole("button",{name:"Đăng nhập"}).click();
+}
+test("regular user denied, admin can create draft with photo and publish",async({page})=>{
+ await login(page,"reader@example.test");
+ await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
+ await page.goto("/admin/san-pham/new");
+ await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
+ await page.getByRole("button",{name:"Đăng xuất"}).click();
+ await expect(page.getByRole("heading",{name:"Đăng nhập"})).toBeVisible();
+ await login(page,"admin@example.test");
+ await expect(page.getByRole("heading",{name:"Quản lý nội dung"})).toBeVisible();
+ await page.getByRole("link",{name:"Tạo sản phẩm"}).click();
+ await page.getByLabel("Slug (VD: ban-phim-abc)").fill("fixture-photo-product");
+ await page.getByLabel("Tên sản phẩm").fill("Fixture sản phẩm ảnh");
+ await page.getByLabel("Nhãn ngắn").fill("Mẫu kiểm thử");
+ await page.getByLabel("Ngân sách dự kiến").fill("Chưa kiểm tra");
+ await page.getByLabel("Mô tả",{exact:true}).fill("Mô tả kiểm thử dữ liệu mẫu hợp lệ.");
+ await page.getByLabel("Phù hợp với").fill("Người cần thử tính năng");
+ await page.getByLabel("Tiêu chí kiểm tra").fill("Kiểm tra dữ liệu và hình ảnh");
+ await page.getByLabel("Điểm cần cân nhắc").fill("Không phải sản phẩm thật");
+ await page.getByLabel("Từ khóa khi chưa có đường dẫn affiliate").fill("fixture product");
+ const png=await sharp({create:{width:800,height:600,channels:3,background:"#abcdee"}}).png().toBuffer();
+ await page.getByLabel("Tải ảnh",{exact:true}).setInputFiles({name:"fixture.png",mimeType:"image/png",buffer:png});
+ await page.getByRole("checkbox",{name:/Tôi xác nhận có quyền/}).check();
+ await page.getByRole("button",{name:"Lưu sản phẩm"}).click();
+ await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
+ const productRow=page.getByText("Fixture sản phẩm ảnh",{exact:true}).locator("../..");
+ await expect(productRow.getByText(/Bản nháp/)).toBeVisible();
+ await page.goto("/san-pham/fixture-photo-product");
+ await expect(page.getByRole("heading",{name:"Không tìm thấy trang."})).toBeVisible();
+ await page.goto("/admin");
+ await page.getByText("Fixture sản phẩm ảnh",{exact:true}).locator("../..").getByRole("button",{name:"Xuất bản"}).click();
+ await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
+ await page.goto("/san-pham/fixture-photo-product");
+ await expect(page.getByRole("heading",{name:"Fixture sản phẩm ảnh",exact:true})).toBeVisible();
+ const image=page.getByRole("img",{name:"Ảnh Fixture sản phẩm ảnh"});
+ await expect(image).toHaveAttribute("src",/\/storage\/v1\/object\/public\/pickora-product-images\/fixture-photo-product\/.*\.webp/);
+ await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBe(800);
+});
