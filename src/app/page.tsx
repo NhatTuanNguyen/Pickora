@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, CheckCircle2, Scale, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ListChecks, CheckCircle2, Scale, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CategoryDirectory } from "@/components/category-directory";
 import { CatalogExplorer } from "@/components/catalog-explorer";
@@ -14,7 +14,7 @@ export default async function Home(){
  <div className="grid overflow-hidden rounded-[28px] border border-line bg-white md:grid-cols-[1fr_1.02fr] md:items-center">
   <div className="px-5 pb-5 pt-6 sm:px-10 sm:py-12 lg:p-12"><span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-accent"><CheckCircle2 size={15}/> HƯỚNG DẪN MUA SẮM THÔNG MINH</span>
    <h1 className="mt-5 text-[clamp(2.1rem,4.7vw,4.1rem)] font-extrabold leading-[1.04] tracking-[-.065em]">Chọn đúng.<br/>Mua <span className="text-accent">thông minh.</span></h1><p className="mt-3 max-w-lg text-[15px] leading-relaxed text-subtle sm:text-lg">Tìm phụ kiện công nghệ hợp nhu cầu và ngân sách. So sánh điều quan trọng, cân nhắc ưu nhược điểm trước khi mua.</p>
-   <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3"><Button variant="accent" className="min-h-12 px-5" asChild><Link href="#catalog">Khám phá ngay <ArrowUpRight size={17}/></Link></Button><Button variant="outline" className="min-h-12" asChild><Link href="#guides"><BookOpen size={17}/> Cẩm nang</Link></Button></div>
+   <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3"><Button variant="accent" className="min-h-12 px-5" asChild><Link href="#catalog">Khám phá ngay <ArrowUpRight size={17}/></Link></Button><Button variant="outline" className="min-h-12" asChild><Link href="/goi-y"><ListChecks size={17}/> Gợi ý theo nhu cầu</Link></Button></div>
   </div>
   <div className="px-4 pb-4 md:py-4 md:pr-4 md:pl-0"><Image src="/images/hero.svg" alt="Minh họa không gian làm việc công nghệ" width={660} height={438} priority unoptimized className="max-h-[180px] w-full rounded-[22px] object-cover object-center sm:max-h-none"/></div>
  </div>

@@ -135,3 +135,34 @@ test("comparison link opens independently and can be copied or manually selected
  await page.goto("/so-sanh?ids=../admin");
  await expect(page.getByRole("heading",{name:"Cần ít nhất hai phụ kiện để so sánh"})).toBeVisible();
 });
+
+test("setup planner lets readers tailor a bundle and save only chosen products",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("button",{name:"Lưu Hub USB-C đa cổng"}).click();
+ await page.getByRole("link",{name:"Gợi ý theo nhu cầu"}).click();
+ await expect(page).toHaveURL(/\/goi-y$/);
+ await expect(page.getByRole("heading",{name:"Gợi ý bộ phụ kiện."})).toBeVisible();
+ await expect(page.getByText("4/4 món được chọn")).toBeVisible();
+ await page.getByText("Kiểm tra trước khi mua",{exact:true}).click();
+ await expect(page.getByText(/Đo kích thước bàn/)).toBeVisible();
+ await page.getByText("Kiểm tra trước khi mua",{exact:true}).click();
+ await page.getByLabel("Lựa chọn bàn phím").selectOption("keychron-k2-v2-hot-swap");
+ await page.getByLabel("Lựa chọn ánh sáng").selectOption("");
+ await expect(page.getByText("3/4 món được chọn")).toBeVisible();
+ await page.getByRole("button",{name:"Di động",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Làm việc linh hoạt ngoài nhà"})).toBeVisible();
+ await page.getByRole("button",{name:"Tại nhà",exact:true}).click();
+ await expect(page.getByLabel("Lựa chọn bàn phím")).toHaveValue("keychron-k2-v2-hot-swap");
+ await expect(page.getByLabel("Lựa chọn ánh sáng")).toHaveValue("");
+ await page.getByRole("button",{name:"Lưu bộ này"}).click();
+ await expect(page.getByText("Đã lưu thêm 3 món vào danh sách của bạn.")).toBeVisible();
+ await page.getByRole("button",{name:"Lưu bộ này"}).click();
+ await expect(page.getByText("Các món đã chọn đều có trong danh sách đã lưu.")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth===innerWidth)).toBe(true);
+ await page.locator("main").getByRole("link",{name:"Đã lưu (4)"}).click();
+ await expect(page.getByRole("heading",{name:"Hub USB-C đa cổng",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Keychron K2 (V2 Hot-swappable)",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Logitech Signature M650",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Giá đỡ laptop điều chỉnh",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"BenQ ScreenBar Halo 2",exact:true})).toHaveCount(0);
+});

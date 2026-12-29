@@ -36,3 +36,18 @@ test("shareable comparison slugs are sanitized, ordered, unique and bounded",()=
 
 import {slugFromTitle} from "../src/lib/admin-editor.ts";
 test("admin slug suggestions handle Vietnamese, reserved and long values",()=>{assert.equal(slugFromTitle("  Đèn bàn & góc học tập! "),"den-ban-goc-hoc-tap");assert.equal(slugFromTitle("new"),"new-item");assert.equal(slugFromTitle("--- 💻 ---"),"");assert.ok(slugFromTitle("Đèn ".repeat(50)).length<=90);assert.ok(!slugFromTitle("Đèn ".repeat(50)).endsWith("-"))});
+
+import {SETUP_PROFILES,resolveSetup,appendSetupSaved} from "../src/lib/setup-planner.ts";
+test("setup suggestions use existing products, preserve order and skip missing entries",()=>{
+ for(const profile of SETUP_PROFILES){
+  const all=resolveSetup(profile,data);
+  assert.equal(all.length,4);
+  assert.ok(all.every(slot=>slot.options.length>0));
+  assert.equal(new Set(all.flatMap(slot=>slot.options.map(p=>p.id))).size,all.flatMap(slot=>slot.options).length);
+ }
+ const first=SETUP_PROFILES[0];
+ const missing=resolveSetup(first,data.filter(p=>p.id!=="keychron-v1-max"));
+ assert.equal(missing[0].options[0].id,"keychron-k2-v2-hot-swap");
+ assert.ok(resolveSetup(first,[]).every(slot=>slot.options.length===0));
+ assert.deepEqual(appendSetupSaved(["a","b"],["b","c","d","d"],3),{ids:["a","b","c"],added:1,overflow:1});
+});
