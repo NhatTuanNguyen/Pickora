@@ -1,12 +1,14 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Search, SlidersHorizontal, X, Scale, PackageOpen } from "lucide-react";
+import { ExternalLink, Search, SlidersHorizontal, X, Scale, PackageOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CATEGORIES, filterProducts, toggleSelection,hasEvidence,comparisonSpecRows,formatCheckedOn, type Category, type Product } from "@/lib/catalog-types";
+import { CATEGORIES, filterProducts, toggleSelection,hasEvidence, type Category, type Product } from "@/lib/catalog-types";
 import { useComparison } from "@/lib/use-stored-ids";
 import { ProductCard } from "./product-card";
+import { ComparisonTable } from "./comparison-table";
+import { comparisonPath } from "@/lib/comparison-link";
 export function CatalogExplorer({products,initialCategory="Tất cả",lockCategory=false}:{products:Product[];initialCategory?:Category|"Tất cả";lockCategory?:boolean}){
  const [query,setQuery]=useState("");
  const [category,setCategory]=useState<Category|"Tất cả">(initialCategory);
@@ -17,7 +19,6 @@ export function CatalogExplorer({products,initialCategory="Tất cả",lockCateg
  const dialog=useRef<HTMLDialogElement>(null);
  const result=useMemo(()=>filterProducts(products,query,category).filter(p=>!verifiedOnly||hasEvidence(p)),[products,query,category,verifiedOnly]);
  const picks=chosen.map(id=>products.find(p=>p.id===id)).filter((p):p is Product=>Boolean(p));
- const specRows=comparisonSpecRows(picks);
  return <section id="catalog" aria-labelledby="catalog-title" className="py-8 sm:py-12">
  <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
   <div><p className="mb-1 text-xs font-bold uppercase tracking-[.16em] text-accent">Khám phá theo nhu cầu</p><h2 id="catalog-title" className="text-3xl font-extrabold sm:text-4xl">Chọn món đồ phù hợp</h2><p className="mt-2 text-sm text-subtle sm:text-base">Tiêu chí rõ ràng, không chỉ chạy theo mức giá.</p></div>
@@ -36,17 +37,8 @@ export function CatalogExplorer({products,initialCategory="Tất cả",lockCateg
   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-accent"><Scale size={20}/></span><div className="flex-1"><p className="text-sm font-bold">{picks.length}/3 đã chọn</p><p className="text-xs text-subtle">So sánh tiêu chí</p></div><Button variant="ghost" size="sm" onClick={()=>setChosen(()=>[])}>Bỏ chọn</Button><Button variant="accent" disabled={picks.length<2} onClick={()=>dialog.current?.showModal()}>So sánh</Button></aside>}
  <dialog ref={dialog} aria-labelledby="compare-title" onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}} className="m-auto max-h-[90dvh] w-[calc(100%-24px)] max-w-5xl overflow-auto rounded-2xl border border-line bg-white p-4 shadow-2xl backdrop:bg-ink/60 sm:p-6">
    <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-accent">Lựa chọn của bạn</p><h2 id="compare-title" className="mt-1 text-2xl font-bold sm:text-3xl">So sánh phụ kiện</h2></div><Button variant="outline" size="icon" aria-label="Đóng" onClick={()=>dialog.current?.close()}><X size={20}/></Button></div>
-   {new Set(picks.map(p=>p.category)).size>1&&<p className="mt-3 rounded-lg bg-warm px-3 py-2 text-xs text-amber-950">Bạn đang so sánh các danh mục khác nhau. Hãy xem nhu cầu và lưu ý tương thích thay vì kết luận trực tiếp từ các thông số.</p>}
-   <div className="mt-5 overflow-x-auto"><table className="min-w-[540px] w-full border-collapse text-left text-sm"><thead><tr className="bg-muted">{["Tiêu chí",...picks.map(p=>p.name)].map((s,i)=><th scope="col" key={i} className={"p-3 align-top font-bold "+(i===0?"sticky left-0 z-10 bg-muted":"")}>{s}</th>)}</tr></thead><tbody>
-    <tr className="border-b border-line"><th scope="row" className="sticky left-0 z-10 bg-white p-3 align-top">Ngân sách</th>{picks.map(p=><td key={p.id} className="p-3 align-top">{p.budget}</td>)}</tr>
-    <tr className="border-b border-line"><th scope="row" className="sticky left-0 z-10 bg-white p-3 align-top">Phù hợp</th>{picks.map(p=><td key={p.id} className="p-3 align-top text-subtle">{p.for}</td>)}</tr>
-    {!!specRows.length&&<tr><th colSpan={picks.length+1} className="bg-blue-50 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-accent">Thông số từ hãng</th></tr>}
-    {specRows.map(row=><tr key={row.key} className="border-b border-line"><th scope="row" className="sticky left-0 z-10 bg-white p-3 align-top">{row.label}</th>{row.values.map((value,i)=><td key={picks[i].id} className="p-3 align-top">{value??<span className="text-xs text-subtle">Chưa xác nhận / không áp dụng</span>}</td>)}</tr>)}
-    {!!specRows.length&&<tr className="border-b border-line"><th scope="row" className="sticky left-0 z-10 bg-white p-3 align-top">Ngày đối chiếu</th>{picks.map(p=><td key={p.id} className="p-3 align-top text-subtle">{hasEvidence(p)&&p.evidence?formatCheckedOn(p.evidence.checkedOn):"Chưa có nguồn"}</td>)}</tr>}
-    <tr className="border-b border-line"><th scope="row" className="sticky left-0 z-10 bg-white p-3 align-top">Kiểm tra</th>{picks.map(p=><td key={p.id} className="p-3 align-top"><ul className="space-y-2">{p.checks.map(c=><li key={c} className="flex gap-2"><Check className="shrink-0 text-accent" size={15}/><span>{c}</span></li>)}</ul></td>)}</tr>
-    <tr className="border-b border-line"><th scope="row" className="sticky left-0 z-10 bg-white p-3 align-top">Cân nhắc</th>{picks.map(p=><td key={p.id} className="p-3 align-top text-subtle">{p.trade}</td>)}</tr>
-    <tr><th scope="row" className="sticky left-0 z-10 bg-white p-3">Chi tiết</th>{picks.map(p=><td key={p.id} className="p-3"><Link onClick={()=>dialog.current?.close()} className="font-bold text-accent underline" href={"/san-pham/"+p.id}>Xem hướng dẫn</Link></td>)}</tr>
-   </tbody></table></div><p className="mt-4 flex items-center gap-2 text-xs text-subtle"><ChevronDown size={15}/>Thông số có nguồn từ hãng; ô trống có thể chưa xác nhận hoặc khác loại sản phẩm. Chưa phải kiểm thử thực tế hay giá trực tiếp.</p>
+   <ComparisonTable picks={picks} onProductOpen={()=>dialog.current?.close()}/>
+   <div className="mt-4 flex flex-wrap justify-end gap-2"><Button variant="outline" asChild><Link href={comparisonPath(chosen)} onClick={()=>dialog.current?.close()}><ExternalLink size={16}/>Mở bảng để chia sẻ</Link></Button></div>
  </dialog>
  </section>
 }

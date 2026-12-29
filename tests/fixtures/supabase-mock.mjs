@@ -37,7 +37,9 @@ export async function createMock(port){
     const table=url.pathname.split("/").at(-1);const rows=tables[table];
     if(!rows)return send(res,404,{message:"Not found"});
     const id=stripEq(url.searchParams.get("id")),published=stripEq(url.searchParams.get("published")),version=stripEq(url.searchParams.get("updated_at"));
-    const matches=row=>(!id||row.id===id)&&(!published||String(row.published)===published)&&(!version||row.updated_at===version);
+    const inFilter=url.searchParams.get("id");
+    const ids=inFilter?.startsWith("in.(")&&inFilter.endsWith(")")?inFilter.slice(4,-1).split(",").map(v=>v.replace(/^"|"$/g,"")):null;
+    const matches=row=>(!ids||ids.includes(row.id))&&(!id||row.id===id)&&(!published||String(row.published)===published)&&(!version||row.updated_at===version);
     if(method==="GET"){
      const output=rows.filter(row=>matches(row)&&(admin||row.published)).sort((a,b)=>a.sort_order-b.sort_order||a.id.localeCompare(b.id));
      if(String(req.headers.accept).includes("vnd.pgrst.object"))return output.length===1?send(res,200,output[0]):send(res,406,{code:"PGRST116",message:"No single row"});
