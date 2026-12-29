@@ -64,3 +64,7 @@ Tại `/admin`, chọn Sản phẩm hoặc Bài viết để chuyển nhóm nộ
 Chọn 2–3 mục tại danh mục hoặc danh sách đã lưu, mở bảng so sánh và sao chép/chia sẻ liên kết. Liên kết chỉ chứa slug các sản phẩm công khai. Nếu một sản phẩm không còn xuất bản, bảng hiển thị cảnh báo và không làm thay đổi danh sách đã lưu ở thiết bị nhận.
 
 Khi tạo nội dung, slug tự gợi ý theo tên/tiêu đề tiếng Việt và vẫn có thể chỉnh trước khi lưu. Trong bài viết, tìm và chọn sản phẩm liên quan từ danh sách, dùng nút lên/xuống để đổi thứ tự mục; không cần chỉnh JSON hoặc nhớ slug.
+
+### Gợi ý bộ phụ kiện
+
+Trang `/goi-y` có ba hồ sơ nhu cầu: tại nhà, làm việc di động, họp online. Mỗi nhóm có mục đích, lựa chọn thay thế từ danh mục đã xuất bản, kiểm tra tương thích và tùy chọn bỏ qua. Lưu các món được chọn vào danh sách cục bộ tối đa 30, không cần tài khoản và không thực hiện mua hàng.

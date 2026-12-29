@@ -24,7 +24,7 @@ export async function signOut(){if(isSupabaseConfigured){const client=await crea
 async function requireAdmin(){const state=await adminState();if(state.kind!=="allowed")redirect("/admin");return state.client;}
 const conflictMessage="Không thể lưu. Dữ liệu có thể đã bị chỉnh sửa từ phiên khác. Sao chép nội dung đang nhập trước khi tải lại để đối chiếu.";
 const preserveText=(v:unknown,fallback:string)=>typeof v==="string"&&v.trim().length>0&&v.length<=40?v:fallback;
-function refreshCatalog(){updateTag("catalog");revalidatePath("/");revalidatePath("/da-luu");revalidatePath("/so-sanh");revalidatePath("/danh-muc/[slug]","page");revalidatePath("/san-pham/[slug]","page");revalidatePath("/bai-viet/[slug]","page");revalidatePath("/admin")}
+function refreshCatalog(){updateTag("catalog");revalidatePath("/");revalidatePath("/da-luu");revalidatePath("/so-sanh");revalidatePath("/goi-y");revalidatePath("/danh-muc/[slug]","page");revalidatePath("/san-pham/[slug]","page");revalidatePath("/bai-viet/[slug]","page");revalidatePath("/admin")}
 export async function saveProduct(existingId:string,form:FormData):Promise<EditorResult>{
  const client=await requireAdmin();
  const version=value(form,"version");
