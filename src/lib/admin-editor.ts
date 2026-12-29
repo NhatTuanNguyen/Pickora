@@ -1,3 +1,4 @@
+import {normalizeVietnamese} from "./catalog-types.ts";
 export type EditorIssue={field:string;label:string;message:string};
 export type EditorResult={ok:true}|{ok:false;message:string;issues?:EditorIssue[]};
 
@@ -49,4 +50,9 @@ export function parseSpecsInput(value:string){
   specs.push({label:line.slice(0,colon).trim(),value:line.slice(colon+1).trim()});
  }
  return specs;
+}
+
+export function slugFromTitle(title:string){
+ const slug=normalizeVietnamese(title).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,90).replace(/-+$/g,"");
+ return slug==="new"?"new-item":slug;
 }

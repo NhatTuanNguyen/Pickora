@@ -33,3 +33,6 @@ test("shareable comparison slugs are sanitized, ordered, unique and bounded",()=
  assert.deepEqual(parseComparisonIds("a".repeat(701)),[]);
  assert.equal(comparisonPath(["hub","chuot","hub"]),"/so-sanh?ids=hub%2Cchuot");
 });
+
+import {slugFromTitle} from "../src/lib/admin-editor.ts";
+test("admin slug suggestions handle Vietnamese, reserved and long values",()=>{assert.equal(slugFromTitle("  Đèn bàn & góc học tập! "),"den-ban-goc-hoc-tap");assert.equal(slugFromTitle("new"),"new-item");assert.equal(slugFromTitle("--- 💻 ---"),"");assert.ok(slugFromTitle("Đèn ".repeat(50)).length<=90);assert.ok(!slugFromTitle("Đèn ".repeat(50)).endsWith("-"))});
