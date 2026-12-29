@@ -1,0 +1,29 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, CheckCircle2, Scale, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CatalogExplorer } from "@/components/catalog-explorer";
+import { ArticleCard } from "@/components/article-card";
+import { getCatalog } from "@/lib/catalog";
+export const revalidate=300;
+export default async function Home(){
+ const {products,articles,demo}=await getCatalog();
+ return <main id="main">
+ <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-8 sm:pt-9">
+ <div className="grid overflow-hidden rounded-[28px] border border-line bg-white md:grid-cols-[1fr_1.02fr] md:items-center">
+  <div className="px-6 pb-8 pt-9 sm:px-10 sm:py-12 lg:p-14"><span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-accent"><CheckCircle2 size={15}/> HƯỚNG DẪN MUA SẮM THÔNG MINH</span>
+   <h1 className="mt-5 text-[clamp(2.45rem,5.3vw,4.6rem)] font-extrabold leading-[1.04] tracking-[-.065em]">Chọn đúng.<br/>Mua <span className="text-accent">thông minh.</span></h1><p className="mt-5 max-w-lg text-[15px] leading-relaxed text-subtle sm:text-lg">Tìm phụ kiện công nghệ hợp nhu cầu và ngân sách. So sánh điều quan trọng, cân nhắc ưu nhược điểm trước khi mua.</p>
+   <div className="mt-7 flex flex-wrap gap-3"><Button variant="accent" className="min-h-12 px-5" asChild><Link href="#catalog">Khám phá ngay <ArrowUpRight size={17}/></Link></Button><Button variant="outline" className="min-h-12" asChild><Link href="#guides"><BookOpen size={17}/> Cẩm nang</Link></Button></div>
+  </div>
+  <div className="px-4 pb-4 md:py-4 md:pr-4 md:pl-0"><Image src="/images/hero.svg" alt="Minh họa không gian làm việc công nghệ" width={660} height={438} priority unoptimized className="w-full rounded-[22px]"/></div>
+ </div>
+ <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">{[{Icon:CheckCircle2,label:"Tiêu chí cụ thể",body:"Lựa chọn đúng nhu cầu."},{Icon:Scale,label:"So sánh dễ hiểu",body:"Không bỏ qua nhược điểm."},{Icon:ShieldCheck,label:"Minh bạch liên kết",body:"Rõ nguồn và lợi ích thương mại."}].map(({Icon,label,body})=><div key={label} className="flex items-center gap-3 rounded-xl border border-line bg-white p-3 sm:p-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-accent"><Icon size={21}/></span><div><p className="text-sm font-bold">{label}</p><p className="text-xs text-subtle">{body}</p></div></div>)}</div>
+ {demo&&<div className="mt-4 rounded-xl border border-amber-200 bg-warm px-4 py-3 text-sm text-amber-900"><b>Bản mẫu:</b> Danh mục và ngân sách minh họa, chưa có mã affiliate thật.</div>}
+ <CatalogExplorer products={products}/>
+ <section id="guides" aria-labelledby="guide-title" className="scroll-mt-32 border-t border-line pb-14 pt-10">
+  <p className="mb-1 text-xs font-bold uppercase tracking-[.16em] text-accent">Cẩm nang Pickora</p><h2 id="guide-title" className="text-3xl font-extrabold sm:text-4xl">Đọc trước khi chọn.</h2><p className="mt-2 text-subtle">Giải đáp vấn đề thực tế trong công việc và cuộc sống.</p>
+  <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{articles.map((a,i)=><ArticleCard key={a.id} article={a} index={i}/>)}</div>{!articles.length&&<p className="mt-6 text-subtle">Chưa có bài viết được xuất bản.</p>}
+ </section>
+ <aside className="mb-12 flex flex-col gap-4 rounded-3xl bg-ink px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-9"><div><span className="text-sm font-bold text-blue-200">Mua có căn cứ</span><h2 className="mt-2 text-2xl font-extrabold">Thông tin minh bạch, quyết định là của bạn.</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100">Pickora phân biệt thông tin minh họa, trải nghiệm thực tế và liên kết tiếp thị. Không cam kết giá bán tại thời điểm mua.</p></div><Button variant="outline" className="shrink-0 self-start sm:self-center" asChild><Link href="/minh-bach">Chính sách minh bạch</Link></Button></aside>
+ </section></main>
+}

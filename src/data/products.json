@@ -1,0 +1,154 @@
+[
+  {
+    "id": "ban-phim",
+    "name": "Bàn phím cơ gọn nhẹ",
+    "category": "Bàn phím & chuột",
+    "tag": "Gõ thoải mái",
+    "budget": "500.000 – 1.500.000đ",
+    "description": "Bố cục gọn, dành nhiều chỗ hơn cho chuột. Phù hợp nếu bạn gõ code nhiều giờ mỗi ngày.",
+    "for": "Lập trình viên dùng bàn nhỏ",
+    "checks": [
+      "Kiểm tra bố cục 65% hoặc 75% và phím chức năng bạn cần.",
+      "Chọn switch có lực nhấn và độ ồn phù hợp; đừng mua chỉ vì tên switch.",
+      "Nếu dùng nhiều hệ điều hành, xác nhận phím tắt, Bluetooth và cổng kết nối."
+    ],
+    "trade": "Bố cục gọn có thể thiếu cụm phím số; cần tập làm quen tổ hợp phím.",
+    "query": "bàn phím cơ 75 phần trăm",
+    "color": "#d9e5e1",
+    "icon": "keyboard",
+    "image": "/images/ban-phim.svg"
+  },
+  {
+    "id": "chuot",
+    "name": "Chuột không dây công thái học",
+    "category": "Bàn phím & chuột",
+    "tag": "Bàn tay thoải mái",
+    "budget": "300.000 – 1.000.000đ",
+    "description": "Ưu tiên dáng chuột phù hợp với tay, kết nối ổn định và khả năng đổi thiết bị.",
+    "for": "Người làm việc 6–8 giờ mỗi ngày",
+    "checks": [
+      "Đo kích thước tay và thử cầm nếu có thể.",
+      "Kiểm tra kết nối Bluetooth hoặc đầu thu USB.",
+      "Xem bảo hành, pin và nút điều hướng."
+    ],
+    "trade": "Chuột dáng đứng không phù hợp với mọi người; nên thử trước.",
+    "query": "chuột không dây công thái học",
+    "color": "#f3dfcb",
+    "icon": "mouse",
+    "image": "/images/chuot.svg"
+  },
+  {
+    "id": "gia-do",
+    "name": "Giá đỡ laptop điều chỉnh",
+    "category": "Góc làm việc",
+    "tag": "Nâng tầm màn hình",
+    "budget": "200.000 – 600.000đ",
+    "description": "Nâng màn hình lên gần tầm mắt, tạo thêm không gian bên dưới và dễ cất gọn.",
+    "for": "Người làm việc với laptop",
+    "checks": [
+      "Đối chiếu kích thước, trọng lượng và chân đỡ laptop.",
+      "Ưu tiên chân đế chắc chắn, chống trượt.",
+      "Dùng kèm bàn phím và chuột rời khi nâng cao."
+    ],
+    "trade": "Giá đỡ cao làm bàn phím tích hợp khó sử dụng.",
+    "query": "giá đỡ laptop điều chỉnh nhôm",
+    "color": "#dce3f0",
+    "icon": "stand",
+    "image": "/images/gia-do.svg"
+  },
+  {
+    "id": "hub",
+    "name": "Hub USB-C đa cổng",
+    "category": "Kết nối & sạc",
+    "tag": "Kết nối gọn",
+    "budget": "350.000 – 1.200.000đ",
+    "description": "Gộp các kết nối bàn làm việc vào một thiết bị, thay vì cắm rút từng dây mỗi ngày.",
+    "for": "Laptop ít cổng kết nối",
+    "checks": [
+      "Xác nhận USB-C hỗ trợ xuất hình nếu bạn cần HDMI.",
+      "Kiểm tra độ phân giải và tần số quét theo model laptop/màn hình.",
+      "Đối chiếu công suất PD passthrough, tốc độ USB và nguồn điện."
+    ],
+    "trade": "Hub không bổ sung được chức năng mà cổng USB-C của máy không hỗ trợ.",
+    "query": "hub usb c hdmi pd",
+    "color": "#e2dfef",
+    "icon": "hub",
+    "image": "/images/hub.svg"
+  },
+  {
+    "id": "den",
+    "name": "Đèn bàn hoặc đèn màn hình",
+    "category": "Góc làm việc",
+    "tag": "Ánh sáng dịu",
+    "budget": "250.000 – 900.000đ",
+    "description": "Bổ sung ánh sáng vào không gian bàn làm việc, ưu tiên khả năng điều chỉnh độ sáng.",
+    "for": "Người thường xuyên làm việc buổi tối",
+    "checks": [
+      "Kiểm tra độ rộng mặt bàn, vị trí chân đèn và nguồn điện.",
+      "Chọn góc chiếu có thể điều chỉnh để giảm chói trên màn hình.",
+      "Nếu chọn đèn màn hình, xác nhận độ dày viền tương thích."
+    ],
+    "trade": "Đèn màn hình có thể vướng webcam ở một số kiểu màn hình.",
+    "query": "đèn bàn làm việc chỉnh độ sáng",
+    "color": "#f3e6c3",
+    "icon": "lamp",
+    "image": "/images/den.svg"
+  },
+  {
+    "id": "tai-nghe",
+    "name": "Tai nghe có microphone",
+    "category": "Âm thanh",
+    "tag": "Họp rõ hơn",
+    "budget": "400.000 – 1.500.000đ",
+    "description": "Lựa chọn cho cuộc họp từ xa và học tiếng Anh. Ưu tiên microphone rõ, đeo lâu dễ chịu.",
+    "for": "Người làm hybrid hoặc họp online",
+    "checks": [
+      "Xác nhận microphone và tương thích hệ điều hành.",
+      "Thử độ thoải mái khi đeo, đặc biệt nếu dùng kính.",
+      "Phân biệt chống ồn nghe nhạc với khả năng lọc ồn microphone."
+    ],
+    "trade": "Tai nghe Bluetooth có thể chuyển sang chế độ thoại chất lượng âm thanh thấp hơn khi bật mic.",
+    "query": "tai nghe microphone làm việc online",
+    "color": "#d7e5f1",
+    "icon": "headphones",
+    "image": "/images/tai-nghe.svg"
+  },
+  {
+    "id": "sac",
+    "name": "Bộ sạc đa cổng USB-C",
+    "category": "Kết nối & sạc",
+    "tag": "Giảm dây điện",
+    "budget": "350.000 – 1.200.000đ",
+    "description": "Một bộ sạc cho nhiều thiết bị nếu công suất và chuẩn sạc phù hợp.",
+    "for": "Người dùng laptop và điện thoại",
+    "checks": [
+      "Xem công suất từng cổng khi sạc đồng thời.",
+      "Xác nhận chuẩn USB PD và điện áp máy yêu cầu.",
+      "Dùng cáp đúng công suất; ưu tiên sản phẩm có nguồn gốc và bảo hành rõ."
+    ],
+    "trade": "Tổng công suất ghi trên hộp không có nghĩa mọi cổng đều được công suất tối đa cùng lúc.",
+    "query": "sạc usb c pd đa cổng",
+    "color": "#ebddd6",
+    "icon": "charger",
+    "image": "/images/sac.svg"
+  },
+  {
+    "id": "tham",
+    "name": "Thảm bàn làm việc",
+    "category": "Góc làm việc",
+    "tag": "Gọn và dễ vệ sinh",
+    "budget": "100.000 – 350.000đ",
+    "description": "Một phụ kiện đơn giản để phân vùng làm việc và bảo vệ mặt bàn.",
+    "for": "Bàn nhỏ, setup tối giản",
+    "checks": [
+      "Đo bàn và khoảng di chuột thực tế.",
+      "Ưu tiên bề mặt dễ lau, không trơn.",
+      "Xem chất liệu và cách bảo quản."
+    ],
+    "trade": "Thảm quá lớn có thể cấn chân màn hình hoặc che lỗ đi dây.",
+    "query": "thảm bàn làm việc desk mat",
+    "color": "#dfe4d0",
+    "icon": "mat",
+    "image": "/images/tham.svg"
+  }
+]

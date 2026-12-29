@@ -1,0 +1,11 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { filterProducts, normalizeVietnamese, safeAffiliateUrl, toggleSelection, productLink, type Product } from "../src/lib/catalog-types.ts";
+import products from "../src/data/products.json" with {type:"json"};
+const data=products as Product[];
+test("search ignores Vietnamese accents and capitalization",()=>{assert.equal(normalizeVietnamese("  ĐÈN BÀN  "),"den ban");assert.ok(filterProducts(data,"den ban","Tất cả").some(p=>p.id==="den"));});
+test("search matches multiple words and category together",()=>{assert.equal(filterProducts(data,"hub usb","Kết nối & sạc")[0]?.id,"hub");assert.equal(filterProducts(data,"hub","Âm thanh").length,0)});
+test("empty search and no-results",()=>{assert.equal(filterProducts(data,"","Tất cả").length,8);assert.equal(filterProducts(data,"xxxx","Tất cả").length,0)});
+test("comparison selection max three and removal",()=>{assert.deepEqual(toggleSelection(["a","b","c"],"d"),["a","b","c"]);assert.deepEqual(toggleSelection(["a","b"],"a"),["b"]);assert.deepEqual(toggleSelection(["a"],"b"),["a","b"])});
+test("only HTTPS Shopee domains are allowed",()=>{for(const url of ["javascript:alert(1)","http://shopee.vn","https://shopee.vn.evil.com","https://evil.com/shopee.vn","https://shopee.vn@evil.com","https://evil@shopee.vn","https://shopee.vn:99"])assert.equal(safeAffiliateUrl(url),null,url);assert.ok(safeAffiliateUrl("https://s.shopee.vn/abc"));assert.ok(safeAffiliateUrl("https://shope.ee/abc"));});
+test("search link fallback is clearly not an affiliate",()=>{const p=data[0];assert.equal(productLink(p).affiliate,false);assert.ok(productLink(p).url.startsWith("https://shopee.vn/search?keyword="));assert.equal(productLink({...p,affiliateUrl:"https://s.shopee.vn/example"}).affiliate,true)});

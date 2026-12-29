@@ -1,5 +1,52 @@
 # Pickora
 
-Website tư vấn, so sánh sản phẩm và tiếp thị liên kết. Dự án sử dụng Next.js, TypeScript, Tailwind CSS và Supabase.
+Website tiếng Việt tư vấn mua sắm, so sánh phụ kiện và tiếp thị liên kết. **Không phải cửa hàng trực tiếp**: người mua đi tới Shopee; không quản lý giỏ hàng, thanh toán hoặc hoa hồng giả.
 
-Đang xây dựng phiên bản MVP.
+## Tech stack
+- Next.js App Router + React + TypeScript
+- Tailwind CSS, component shadcn-style (CVA, Radix Slot), Lucide
+- Supabase PostgreSQL + Auth + Row Level Security (admin-only). Không có service-role key trong app.
+- Mô hình modular monolith; deploy Vercel được, không cần server NestJS/Redis riêng.
+- Dữ liệu minh họa có sẵn để chạy không cần tài khoản Supabase.
+
+## Chạy dưới local (Node.js >=22)
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+Mở http://localhost:3000. Linux/macOS có thể dùng npm thay npm.cmd.
+```powershell
+npm.cmd run lint
+npm.cmd test
+npm.cmd run test:db
+npm.cmd run build
+npx.cmd playwright install chromium
+npm.cmd run test:e2e
+# Playwright tự khởi động bản production đã build.
+```
+
+## Setup Supabase riêng cho Pickora (không dùng database ViVu)
+1. Tạo project Supabase mới, trong SQL Editor chạy file migration `supabase/migrations/20261229000100_initial_catalog.sql` **một lần**. Migration không xóa dữ liệu.
+2. Có thể chạy `supabase/seed.sql` để thêm mẫu 8 loại phụ kiện và 4 hướng dẫn; không ghi đè dữ liệu có sẵn.
+3. Authentication → Users → tạo tài khoản admin bằng email + password mạnh (không đưa mật khẩu vào Git). Vô hiệu hóa public signup nếu chỉ quản lý admin. Sao chép UUID đúng của tài khoản.
+4. SQL Editor cấp quyền cho **chính xác UUID** đó:
+```sql
+insert into public.pickora_admins (user_id)
+values ('<admin-user-uuid>'::uuid)
+on conflict do nothing;
+```
+5. Copy `.env.example` thành `.env.local`, điền URL project + publishable key. Không dùng key secret/service-role trong frontend. Khởi động lại.
+6. Vào `/admin`, đăng nhập admin. Tạo/chỉnh sửa sản phẩm, bài viết, gắn link affiliate chính thức, xuất bản hoặc ẩn. RLS kiểm tra role trong DB; không có public write, admin không thể tự cấp role qua API.
+7. Nếu không có env, admin hiện hướng dẫn setup; trang public dùng dữ liệu mẫu. Nếu đã cấu hình nhưng DB lỗi, trang báo lỗi chứ không đánh tráo sang dữ liệu mẫu.
+
+## Deploy Vercel
+Import repo Pickora vào một project Vercel mới (không phải ViVu). Framework Next.js. Thêm hai biến Supabase public nói trên; `NEXT_PUBLIC_SITE_URL` là domain dự án. Không cần bật index Google vội. Chỉ đặt `NEXT_PUBLIC_ENABLE_INDEXING=true` sau khi danh mục đã có nội dung và liên kết thật, nguồn verified và quyền chia sẻ phù hợp. Không tự deploy production trong đợt này.
+
+## Affiliate và editorial
+- Tạo link từ Shopee Affiliate chính thức, gắn vào admin. Link phải dùng HTTPS đúng miền Shopee, link chưa có mã được ghi rõ là tìm kiếm thông thường.
+- Không tự nhận đã kiểm thử sản phẩm, bịa giá, review, rating hoặc doanh thu. Ngân sách mẫu không phải giá bán.
+- Chỉ nhập nguồn/ảnh có quyền sử dụng; MVP dùng minh họa SVG do dự án tự tạo. Tính năng upload ảnh sản phẩm thực tế qua Storage là bước tiếp theo.
+- Site có disclosure, metadata, canonical, sitemap và robots. Default noindex. Xem `docs/product-roadmap.md`.
+
+## Quyền riêng tư
+Khách đọc/so sánh không cần login, không lưu thông tin cá nhân. Admin quản trị có session cookie Supabase, role server và policy DB. Không có analytics bên thứ ba hay tracking cá nhân trong MVP.

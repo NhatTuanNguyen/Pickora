@@ -1,0 +1,123 @@
+[
+  {
+    "id": "setup-duoi-2-trieu",
+    "title": "Setup bàn làm việc dưới 2 triệu: ưu tiên món nào?",
+    "category": "Ngân sách",
+    "time": "6 phút",
+    "intro": "Một góc làm việc hiệu quả không cần mua tất cả cùng lúc. Hãy đầu tư vào thứ giải quyết khó chịu rõ nhất của bạn.",
+    "points": [
+      [
+        "Bước 1. Xác định điểm vướng",
+        "Nếu cúi đầu khi dùng laptop, ưu tiên giá đỡ và bộ phím chuột. Nếu thường xuyên cắm rút, hãy ưu tiên hub. Đừng mua vì ảnh setup đẹp."
+      ],
+      [
+        "Bước 2. Chia ngân sách",
+        "Ví dụ minh họa: giá đỡ 300.000đ, chuột 400.000đ, bàn phím 800.000đ, đèn bàn 300.000đ. Tổng 1.800.000đ, còn 200.000đ dự phòng. Đây là hạn mức dự chi, không phải giá bán hiện tại."
+      ],
+      [
+        "Bước 3. Đối chiếu từng món",
+        "Đo bàn, kiểm tra hệ điều hành, cổng laptop và chính sách đổi trả. Xem đánh giá thấp để hiểu các nhược điểm."
+      ],
+      [
+        "Bước 4. Mua theo đợt",
+        "Mua món cần nhất trước, dùng một tuần rồi mới quyết định những món còn lại."
+      ]
+    ],
+    "products": [
+      "gia-do",
+      "chuot",
+      "ban-phim",
+      "den"
+    ]
+  },
+  {
+    "id": "chon-hub-usb-c",
+    "title": "Cách chọn hub USB-C không mua nhầm cổng",
+    "category": "Kết nối",
+    "time": "5 phút",
+    "intro": "Cổng USB-C chỉ là hình dạng đầu cắm. Tính năng xuất hình, sạc và tốc độ còn phụ thuộc thiết bị.",
+    "points": [
+      [
+        "Kiểm tra laptop",
+        "Đọc tài liệu của đúng model để biết USB-C có hỗ trợ xuất hình DisplayPort Alt Mode, Thunderbolt hoặc USB4 hay không."
+      ],
+      [
+        "Liệt kê cổng thực sự cần",
+        "HDMI, USB-A, Ethernet, đầu đọc thẻ hoặc PD? Không cần mua thêm cổng nếu bạn không dùng."
+      ],
+      [
+        "Kiểm tra công suất",
+        "Đối chiếu sạc gốc, công suất cấp qua hub và cáp phù hợp; không suy đoán theo tổng watt quảng cáo."
+      ],
+      [
+        "Kiểm tra màn hình",
+        "Nếu dùng màn hình ngoài, so sánh độ phân giải, tần số quét và khả năng tương thích với máy."
+      ]
+    ],
+    "products": [
+      "hub",
+      "sac",
+      "gia-do"
+    ]
+  },
+  {
+    "id": "chon-ban-phim",
+    "title": "Bàn phím cơ 65%, 75% hay full-size cho dân code?",
+    "category": "Bàn phím",
+    "time": "5 phút",
+    "intro": "Bố cục phù hợp là bố cục giúp bạn làm việc thoải mái và ít phải đổi thói quen nhất.",
+    "points": [
+      [
+        "65%",
+        "Gọn, vẫn thường có cụm mũi tên. Kiểm tra các phím chức năng bạn dùng trong IDE."
+      ],
+      [
+        "75%",
+        "Thường có hàng F1–F12, thuận tiện nếu dùng phím tắt nhiều. Hãy kiểm tra thiết kế cụ thể."
+      ],
+      [
+        "Full-size",
+        "Có cụm phím số, hữu ích nếu nhập số thường xuyên; cần bàn rộng hơn."
+      ],
+      [
+        "Đừng quên switch",
+        "Cảm giác gõ và âm thanh phụ thuộc nhiều yếu tố. Nếu làm chung văn phòng, ưu tiên thử tiếng gõ trước."
+      ]
+    ],
+    "products": [
+      "ban-phim",
+      "chuot",
+      "tham"
+    ]
+  },
+  {
+    "id": "hop-online",
+    "title": "Chọn tai nghe họp online: microphone quan trọng thế nào?",
+    "category": "Âm thanh",
+    "time": "4 phút",
+    "intro": "Đi họp online cần người bên kia nghe được bạn rõ ràng, không chỉ cần bạn nghe nhạc hay.",
+    "points": [
+      [
+        "Kiểm tra bản thu",
+        "Xem bản ghi mẫu microphone trong môi trường tương tự nơi bạn làm việc. Không tin nhãn chống ồn nếu chưa hiểu nó áp dụng cho phần nào."
+      ],
+      [
+        "Có dây hay không dây",
+        "Có dây đơn giản; không dây linh hoạt. Xem phiên bản kết nối, pin và khả năng chuyển thiết bị."
+      ],
+      [
+        "Sự thoải mái",
+        "Thử kẹp đầu và đệm tai, nhất là nếu bạn đeo kính hoặc họp nhiều giờ."
+      ],
+      [
+        "Kiểm tra phần mềm",
+        "Xác nhận ứng dụng họp chọn đúng microphone và test cuộc gọi trước."
+      ]
+    ],
+    "products": [
+      "tai-nghe",
+      "hub",
+      "den"
+    ]
+  }
+]
