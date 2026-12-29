@@ -173,7 +173,21 @@
       "sourceUrl": "https://www.keychron.com/products/keychron-k2-hot-swappable-wireless-mechanical-keyboard",
       "sourceLabel": "Keychron — trang sản phẩm",
       "checkedOn": "2026-12-29"
-    }
+    },
+    "specs": [
+      {
+        "label": "Bố cục",
+        "value": "75%"
+      },
+      {
+        "label": "Kết nối",
+        "value": "Bluetooth 5.1, USB-C có dây"
+      },
+      {
+        "label": "Thay switch",
+        "value": "Hot-swappable, tùy phiên bản"
+      }
+    ]
   },
   {
     "id": "logitech-signature-m650",
@@ -197,7 +211,17 @@
       "sourceUrl": "https://www.logitech.com/vi-vn/shop/p/m650-signature-wireless-mouse.910-006263",
       "sourceLabel": "Logitech Việt Nam — trang sản phẩm",
       "checkedOn": "2026-12-29"
-    }
+    },
+    "specs": [
+      {
+        "label": "Kết nối",
+        "value": "Bluetooth LE / Logi Bolt"
+      },
+      {
+        "label": "Kích thước",
+        "value": "M650, M650 L và M650 L Left"
+      }
+    ]
   },
   {
     "id": "anker-555-a8383",
@@ -221,6 +245,256 @@
       "sourceUrl": "https://www.anker.com/products/a8383",
       "sourceLabel": "Anker — trang sản phẩm",
       "checkedOn": "2026-12-29"
-    }
+    },
+    "specs": [
+      {
+        "label": "Màn hình",
+        "value": "HDMI tối đa 4K 60Hz"
+      },
+      {
+        "label": "Cổng dữ liệu",
+        "value": "2 USB-A, 1 USB-C"
+      },
+      {
+        "label": "Cổng khác",
+        "value": "Ethernet, SD/microSD, USB-C PD input"
+      }
+    ]
+  },
+  {
+    "id": "keychron-v1-max",
+    "name": "Keychron V1 Max",
+    "category": "Bàn phím & chuột",
+    "tag": "QMK / 2.4 GHz",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Bàn phím tùy chỉnh 75% với chế độ không dây 2.4 GHz, Bluetooth và kết nối dây. Hãng công bố firmware QMK/VIA để remap phím.",
+    "for": "Người thích tùy chỉnh layout và cần thêm chế độ đầu thu 2.4 GHz",
+    "checks": [
+      "Kiểm tra bản lắp sẵn hay barebone; barebone có thể cần mua switch và keycap riêng.",
+      "Xem bố cục ANSI/ISO và switch đúng phiên bản.",
+      "Kiểm tra phần mềm remap, cách kết nối và phím tắt hệ điều hành."
+    ],
+    "trade": "Tùy chỉnh đem lại nhiều lựa chọn nhưng cần hiểu đúng phiên bản; chưa thử thực tế.",
+    "query": "Keychron V1 Max QMK VIA",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/ban-phim.svg",
+    "evidence": {
+      "sourceUrl": "https://www.keychron.com/products/keychron-v1-max-qmk-via-wireless-custom-mechanical-keyboard",
+      "sourceLabel": "Keychron — trang sản phẩm",
+      "checkedOn": "2026-12-29"
+    },
+    "specs": [
+      {
+        "label": "Bố cục",
+        "value": "75%"
+      },
+      {
+        "label": "Kết nối",
+        "value": "2.4 GHz, Bluetooth 5.1, USB-C có dây"
+      },
+      {
+        "label": "Tùy chỉnh phím",
+        "value": "QMK/VIA / Keychron Launcher"
+      },
+      {
+        "label": "Kiểu lắp",
+        "value": "Gasket mount"
+      }
+    ]
+  },
+  {
+    "id": "logitech-mx-master-3s",
+    "name": "Logitech MX Master 3S",
+    "category": "Bàn phím & chuột",
+    "tag": "Cuộn và tùy chỉnh",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Chuột không dây hướng đến thao tác năng suất. Hãng công bố cảm biến tối đa 8.000 DPI, bánh xe cuộn MagSpeed và tùy chỉnh nút qua Logi Options+.",
+    "for": "Người thường cuộn tài liệu dài, muốn thêm thao tác và phím tắt trên chuột",
+    "checks": [
+      "Xác nhận phiên bản Bluetooth hay tiêu chuẩn và phụ kiện đầu thu đi kèm.",
+      "Thử hình dáng chuột nếu tay nhỏ hoặc không thuận tay phải.",
+      "Kiểm tra quyền cài phần mềm Logi Options+ trên máy công ty."
+    ],
+    "trade": "Tính năng tùy chỉnh phụ thuộc phiên bản hệ điều hành và phần mềm; chưa đo cảm giác sử dụng.",
+    "query": "Logitech MX Master 3S",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/chuot.svg",
+    "evidence": {
+      "sourceUrl": "https://www.logitech.com/vi-vn/shop/p/mx-master-3s.910-006561",
+      "sourceLabel": "Logitech Việt Nam — trang sản phẩm",
+      "checkedOn": "2026-12-29"
+    },
+    "specs": [
+      {
+        "label": "Kết nối",
+        "value": "Phiên bản Bluetooth / tiêu chuẩn; kiểm tra SKU"
+      },
+      {
+        "label": "Cảm biến",
+        "value": "Tối đa 8.000 DPI theo hãng"
+      },
+      {
+        "label": "Tùy chỉnh phím",
+        "value": "Logi Options+"
+      },
+      {
+        "label": "Cuộn",
+        "value": "MagSpeed"
+      }
+    ]
+  },
+  {
+    "id": "anker-735-ganprime-a2668",
+    "name": "Anker 735 GaNPrime (A2668)",
+    "category": "Kết nối & sạc",
+    "tag": "Sạc nhiều thiết bị",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Bộ sạc ba cổng với công suất tối đa 65 W khi sạc một thiết bị qua cổng thích hợp. Phù hợp để cân nhắc khi cần giảm số củ sạc.",
+    "for": "Người thường mang laptop, điện thoại và thiết bị USB khi đi làm",
+    "checks": [
+      "Đối chiếu công suất laptop yêu cầu và chuẩn sạc của từng thiết bị.",
+      "Đọc bảng phân bổ công suất khi dùng nhiều cổng cùng lúc.",
+      "Kiểm tra chân cắm và đúng mã A2668; không nhầm với Nano II A2667."
+    ],
+    "trade": "65 W là giới hạn theo hãng, không phải từng cổng đều đạt 65 W khi dùng đồng thời; chưa kiểm tra giá hoặc SKU tại Việt Nam.",
+    "query": "Anker 735 GaNPrime 65W A2668",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/sac.svg",
+    "evidence": {
+      "sourceUrl": "https://www.anker.com/au/products/a2668",
+      "sourceLabel": "Anker — trang sản phẩm A2668",
+      "checkedOn": "2026-12-29"
+    },
+    "specs": [
+      {
+        "label": "Cổng sạc",
+        "value": "2 USB-C, 1 USB-A"
+      },
+      {
+        "label": "Công suất tối đa",
+        "value": "65 W tổng; kiểm tra phân bổ khi cắm nhiều thiết bị"
+      }
+    ]
+  },
+  {
+    "id": "logitech-zone-vibe-100",
+    "name": "Logitech Zone Vibe 100",
+    "category": "Âm thanh",
+    "tag": "Họp trực tuyến",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Tai nghe qua đầu không dây, có cần mic gập và Bluetooth đa điểm. Hãng công bố thời lượng nghe tối đa 20 giờ và đàm thoại tối đa 18 giờ.",
+    "for": "Người thường họp video và làm việc linh hoạt giữa hai thiết bị",
+    "checks": [
+      "Kiểm tra phần mềm hội họp và cách chọn mic trên máy.",
+      "Xem bản thu mic trong môi trường tương tự nơi bạn làm việc.",
+      "Thử độ thoải mái khi đeo lâu hoặc đeo kính."
+    ],
+    "trade": "Số giờ dùng thay đổi theo âm lượng và điều kiện thực tế; chưa đo chất lượng mic.",
+    "query": "Logitech Zone Vibe 100",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/tai-nghe.svg",
+    "evidence": {
+      "sourceUrl": "https://www.logitech.com/vi-vn/shop/p/zone-vibe-100-wireless",
+      "sourceLabel": "Logitech Việt Nam — trang sản phẩm",
+      "checkedOn": "2026-12-29"
+    },
+    "specs": [
+      {
+        "label": "Kết nối",
+        "value": "Bluetooth đa điểm"
+      },
+      {
+        "label": "Mic",
+        "value": "Cần mic có thể gập"
+      },
+      {
+        "label": "Pin nghe nhạc",
+        "value": "Tối đa 20 giờ, theo hãng"
+      },
+      {
+        "label": "Pin đàm thoại",
+        "value": "Tối đa 18 giờ, theo hãng"
+      }
+    ]
+  },
+  {
+    "id": "sony-wh-ch720n",
+    "name": "Sony WH-CH720N",
+    "category": "Âm thanh",
+    "tag": "Chống ồn chủ động",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Tai nghe qua đầu hỗ trợ Bluetooth 5.2 và chống ồn chủ động. Tài liệu hãng ghi tối đa 35 giờ phát nhạc khi bật chống ồn, 50 giờ khi tắt.",
+    "for": "Người muốn giảm tiếng ồn xung quanh khi nghe nhạc hoặc làm việc",
+    "checks": [
+      "Kiểm tra cách chuyển chế độ chống ồn và âm thanh môi trường.",
+      "Nếu họp nhiều, xem mẫu thu mic trong ứng dụng thường dùng.",
+      "Đo độ vừa đầu, độ kín đệm tai và thử đeo lâu."
+    ],
+    "trade": "Thời lượng pin là thông số hãng trong điều kiện nhất định; chống ồn âm thanh xung quanh không đồng nghĩa mic sẽ lọc mọi tiếng ồn.",
+    "query": "Sony WH-CH720N",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/tai-nghe.svg",
+    "evidence": {
+      "sourceUrl": "https://www.sony.com.vn/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch720n/specifications",
+      "sourceLabel": "Sony Việt Nam — thông số kỹ thuật",
+      "checkedOn": "2026-12-29"
+    },
+    "specs": [
+      {
+        "label": "Kết nối",
+        "value": "Bluetooth 5.2"
+      },
+      {
+        "label": "Chống ồn chủ động",
+        "value": "Có"
+      },
+      {
+        "label": "Pin nghe nhạc",
+        "value": "Tối đa 35 giờ ANC bật / 50 giờ ANC tắt, theo hãng"
+      }
+    ]
+  },
+  {
+    "id": "benq-screenbar-halo-2",
+    "name": "BenQ ScreenBar Halo 2",
+    "category": "Góc làm việc",
+    "tag": "Đèn màn hình",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Đèn gắn phía trên màn hình; trang thông số hãng công bố tương thích khung dày từ 0,43–6 cm và nguồn USB-C tối đa 15 W.",
+    "for": "Người có bàn chật và muốn chiếu sáng vùng bàn phím mà không thêm chân đèn",
+    "checks": [
+      "Đo độ dày và hình dạng khung màn hình, kể cả màn hình cong.",
+      "Kiểm tra vị trí webcam, cổng nguồn và khoảng trống phía sau.",
+      "Đánh giá nhu cầu ánh sáng phòng trước khi mua."
+    ],
+    "trade": "Kẹp đèn có thể không phù hợp với một số thiết kế cạnh màn hình; chưa kiểm tra trực tiếp với màn hình của bạn.",
+    "query": "BenQ ScreenBar Halo 2",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/den.svg",
+    "evidence": {
+      "sourceUrl": "https://www.benq.com/vi-vn/lighting/monitor-light/screenbar-halo-2/spec.html",
+      "sourceLabel": "BenQ Việt Nam — thông số kỹ thuật",
+      "checkedOn": "2026-12-29"
+    },
+    "specs": [
+      {
+        "label": "Độ dày màn hình",
+        "value": "0,43–6 cm theo hãng"
+      },
+      {
+        "label": "Nguồn điện",
+        "value": "USB-C 5 V, tối đa 3 A"
+      },
+      {
+        "label": "Công suất tối đa",
+        "value": "15 W"
+      }
+    ]
   }
 ]

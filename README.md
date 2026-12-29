@@ -31,7 +31,7 @@ Lưu ý: test:e2e:admin tự build với mock Supabase trên localhost, không d
 
 ## Setup Supabase riêng cho Pickora (không dùng database ViVu)
 1. Tạo project Supabase mới, trong SQL Editor chạy file các migration theo thứ tự trong `supabase/migrations/` **mỗi file một lần**. Migration 002 tạo bucket ảnh công khai, giới hạn 2 MB; không xóa dữ liệu.
-2. Có thể chạy `supabase/seed.sql` để thêm mẫu 8 loại phụ kiện, 3 mẫu cụ thể có nguồn hãng và 4 hướng dẫn; không ghi đè dữ liệu có sẵn.
+2. Có thể chạy `supabase/seed.sql` để thêm mẫu 8 loại phụ kiện, 9 mẫu cụ thể có nguồn hãng và 6 hướng dẫn; không ghi đè dữ liệu có sẵn.
 3. Authentication → Users → tạo tài khoản admin bằng email + password mạnh (không đưa mật khẩu vào Git). Vô hiệu hóa public signup nếu chỉ quản lý admin. Sao chép UUID đúng của tài khoản.
 4. SQL Editor cấp quyền cho **chính xác UUID** đó:
 ```sql
@@ -47,7 +47,7 @@ on conflict do nothing;
 Import repo Pickora vào một project Vercel mới (không phải ViVu). Framework Next.js. Thêm hai biến Supabase public nói trên; `NEXT_PUBLIC_SITE_URL` là domain dự án. Không cần bật index Google vội. Chỉ đặt `NEXT_PUBLIC_ENABLE_INDEXING=true` sau khi danh mục đã có nội dung và liên kết thật, nguồn verified và quyền chia sẻ phù hợp. Không tự deploy production trong đợt này.
 
 ## Affiliate và editorial
-- Tạo link từ Shopee Affiliate chính thức, gắn vào admin. Link phải dùng HTTPS đúng miền Shopee và có nguồn thông tin đã đối chiếu, link chưa có mã được ghi rõ là tìm kiếm thông thường.
+- Tạo link từ Shopee Affiliate chính thức, gắn vào admin. Link phải dùng HTTPS đúng miền Shopee và có nguồn thông tin đã đối chiếu. Thông số theo hãng (mỗi dòng Tên: Giá trị) được hiển thị và so sánh theo tiêu chí cùng tên; ô không có dữ liệu ghi rõ chưa xác nhận/không áp dụng. Link chưa có mã được ghi rõ là tìm kiếm thông thường.
 - Không tự nhận đã kiểm thử sản phẩm, bịa giá, review, rating hoặc doanh thu. Ngân sách mẫu không phải giá bán.
 - Chỉ nhập nguồn/ảnh có quyền sử dụng; MVP dùng minh họa SVG do dự án tự tạo. Admin có thể tải ảnh JPG/PNG/WebP có quyền sử dụng (tối đa 2 MB). Server giải mã, tạo WebP và giảm kích thước; ảnh được lưu trong bucket công khai của Pickora. Không tải ảnh cá nhân/tài liệu nhạy cảm. Ảnh cũ không tự xóa khi thay ảnh; chỉ dọn file mới nếu đã xác nhận bản ghi không tham chiếu file sau lỗi. Nếu không xác minh được, giữ ảnh để tránh mất dữ liệu.
 - Site có disclosure, metadata, canonical, sitemap, robots và các trang danh mục có URL riêng, hướng dẫn lựa chọn và bài liên quan. Default noindex. Xem `docs/product-roadmap.md`.

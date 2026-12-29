@@ -40,6 +40,16 @@ test("regular user denied, admin can create draft with photo and publish",async(
  await page.getByTestId("editor-error").getByRole("button",{name:"Link affiliate Shopee"}).click();
  await expect(page.getByLabel("Link affiliate Shopee")).toBeFocused();
  await page.getByLabel("Link affiliate Shopee").clear();
+ await page.getByLabel("Thông số đã đối chiếu").fill("Kết nối USB-C");
+ await page.getByRole("button",{name:"Lưu sản phẩm"}).click();
+ await expect(page.getByTestId("editor-error")).toContainText("Thông số chưa đúng định dạng");
+ await page.getByLabel("Thông số đã đối chiếu").fill("Kết nối: USB-C");
+ await page.getByRole("button",{name:"Lưu sản phẩm"}).click();
+ await expect(page.getByTestId("editor-error")).toContainText("Thông số đã đối chiếu");
+ await page.getByLabel("URL nguồn HTTPS").fill("https://example.com/fixture-specs");
+ await page.getByLabel("Tên nguồn").fill("Nguồn fixture");
+ await page.getByLabel("Ngày kiểm tra").fill("2026-12-29");
+ await expect(page.getByLabel("Tải ảnh",{exact:true})).toHaveValue(/fixture.png/);
  await page.getByRole("button",{name:"Lưu sản phẩm"}).click();
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
  const productRow=page.getByText("Fixture sản phẩm ảnh",{exact:true}).locator("../..");
@@ -51,6 +61,8 @@ test("regular user denied, admin can create draft with photo and publish",async(
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
  await page.goto("/san-pham/fixture-photo-product");
  await expect(page.getByRole("heading",{name:"Fixture sản phẩm ảnh",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Thông số theo hãng"})).toBeVisible();
+ await expect(page.getByText("USB-C",{exact:true})).toBeVisible();
  const image=page.getByRole("img",{name:"Ảnh Fixture sản phẩm ảnh"});
  await expect(image).toHaveAttribute("src",/\/storage\/v1\/object\/public\/pickora-product-images\/fixture-photo-product\/.*\.webp/);
  await expect.poll(()=>image.evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBe(800);
@@ -58,6 +70,7 @@ test("regular user denied, admin can create draft with photo and publish",async(
  await page.goto("/admin");
  await page.getByText("Fixture sản phẩm ảnh",{exact:true}).locator("../..").getByRole("link",{name:"Chỉnh sửa"}).click();
  await expect(page.getByRole("heading",{name:"Chỉnh sửa sản phẩm"})).toBeVisible();
+ await expect(page.getByLabel("Thông số đã đối chiếu")).toHaveValue("Kết nối: USB-C");
  await page.getByLabel("Tên sản phẩm").fill("Fixture ảnh đã chỉnh sửa");
  await page.getByRole("button",{name:"Lưu sản phẩm"}).click();
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
