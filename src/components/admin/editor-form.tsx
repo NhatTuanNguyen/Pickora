@@ -15,7 +15,10 @@ export function EditorForm({action,saveLabel,successPath,cancelPath="/admin",chi
  const [error,setError]=useState<Extract<EditorResult,{ok:false}>|null>(null);
  function focusField(name:string){
   const control=formRef.current?.elements.namedItem(name);
-  if(control instanceof HTMLElement&&!(control instanceof HTMLInputElement&&control.type==="hidden"))control.focus();
+  if(control instanceof HTMLElement&&!(control instanceof HTMLInputElement&&control.type==="hidden")){
+   const detail=control.closest("details");if(detail)detail.open=true;
+   control.focus();
+  }
   else formRef.current?.querySelector<HTMLElement>('[data-editor-field="'+name+'"] input:not([type=hidden]),[data-editor-field="'+name+'"] textarea')?.focus();
  }
  async function submit(event:FormEvent<HTMLFormElement>){
