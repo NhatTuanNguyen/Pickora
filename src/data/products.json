@@ -150,5 +150,77 @@
     "color": "#dfe4d0",
     "icon": "mat",
     "image": "/images/tham.svg"
+  },
+  {
+    "id": "keychron-k2-v2-hot-swap",
+    "name": "Keychron K2 (V2 Hot-swappable)",
+    "category": "Bàn phím & chuột",
+    "tag": "Bố cục 75%",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Bàn phím cơ bố cục 75%, có kết nối USB-C và Bluetooth 5.1. Phiên bản hot-swappable cho phép thay switch tương thích.",
+    "for": "Người dùng Mac/Windows cần bố cục gọn và tùy chỉnh cảm giác gõ",
+    "checks": [
+      "Mua đúng phiên bản V2 hot-swappable; đối chiếu layout và switch của SKU.",
+      "Kiểm tra tương thích hệ điều hành và các phím tắt IDE thường dùng.",
+      "Nếu dùng văn phòng chung, xem bản thu âm phím theo switch chọn mua."
+    ],
+    "trade": "Cảm giác gõ và độ ồn phụ thuộc switch; chúng tôi chưa thử trực tiếp.",
+    "query": "Keychron K2 V2 hot swappable 75%",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/ban-phim.svg",
+    "evidence": {
+      "sourceUrl": "https://www.keychron.com/products/keychron-k2-hot-swappable-wireless-mechanical-keyboard",
+      "sourceLabel": "Keychron — trang sản phẩm",
+      "checkedOn": "2026-12-29"
+    }
+  },
+  {
+    "id": "logitech-signature-m650",
+    "name": "Logitech Signature M650",
+    "category": "Bàn phím & chuột",
+    "tag": "Chuột không dây",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Chuột văn phòng hỗ trợ Bluetooth LE hoặc đầu thu Logi Bolt, hãng có các phiên bản theo kích thước tay.",
+    "for": "Người dùng cần chuột văn phòng không dây với phiên bản phù hợp tay",
+    "checks": [
+      "M650 dành cho tay nhỏ đến trung bình theo hãng; đối chiếu M650 L nếu tay lớn.",
+      "Kiểm tra phiên bản dành cho người thuận tay trái nếu cần.",
+      "Nếu dùng đầu thu Logi Bolt, xác nhận có cổng USB tương thích."
+    ],
+    "trade": "Không nên mua theo tên dòng mà bỏ qua kích thước và phiên bản; chưa kiểm thử độ thoải mái thực tế.",
+    "query": "Logitech Signature M650",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/chuot.svg",
+    "evidence": {
+      "sourceUrl": "https://www.logitech.com/vi-vn/shop/p/m650-signature-wireless-mouse.910-006263",
+      "sourceLabel": "Logitech Việt Nam — trang sản phẩm",
+      "checkedOn": "2026-12-29"
+    }
+  },
+  {
+    "id": "anker-555-a8383",
+    "name": "Anker 555 USB-C Hub (A8383)",
+    "category": "Kết nối & sạc",
+    "tag": "Hub 8 cổng",
+    "budget": "Chưa kiểm tra giá tại Việt Nam",
+    "description": "Hub có HDMI, Ethernet, cổng dữ liệu USB-A/USB-C, đọc thẻ và đầu vào sạc PD. Hãng mô tả HDMI hỗ trợ tối đa 4K 60Hz khi thiết bị tương thích.",
+    "for": "Người có laptop USB-C cần kết nối nhiều thiết bị, màn hình ngoài",
+    "checks": [
+      "Xác nhận đúng model A8383 và cổng laptop hỗ trợ xuất hình.",
+      "Kiểm tra yêu cầu PD/công suất sạc; hub có thể dùng một phần công suất đầu vào.",
+      "Cổng USB-C dữ liệu trên hub không phải đầu xuất hình USB-C."
+    ],
+    "trade": "Không phải tất cả laptop USB-C đều hỗ trợ các tính năng này; chưa kiểm thử thực tế trên mọi thiết bị.",
+    "query": "Anker 555 USB C Hub A8383",
+    "color": "#dce3f0",
+    "icon": "product",
+    "image": "/images/hub.svg",
+    "evidence": {
+      "sourceUrl": "https://www.anker.com/products/a8383",
+      "sourceLabel": "Anker — trang sản phẩm",
+      "checkedOn": "2026-12-29"
+    }
   }
 ]
