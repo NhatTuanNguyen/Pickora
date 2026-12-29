@@ -110,6 +110,12 @@ test("comparison link opens independently and can be copied or manually selected
  await expect(page.getByRole("heading",{name:"So sánh phụ kiện."})).toBeVisible();
  const table=page.getByRole("table");
  await expect(table.getByRole("columnheader",{name:"Keychron V1 Max",exact:true})).toBeVisible();
+ if((page.viewportSize()?.width??1280)<640){
+  await expect(page.getByText("Vuốt ngang để xem các sản phẩm còn lại.")).toBeVisible();
+  const region=page.getByRole("region",{name:"Bảng so sánh, cuộn ngang để xem"});
+  await region.evaluate(el=>{el.scrollLeft=el.scrollWidth});
+  await expect.poll(()=>region.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
+ }
  await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:()=>Promise.reject(new Error("fixture blocked clipboard"))}}));
  await page.getByRole("button",{name:"Sao chép liên kết"}).click();
  await expect(page.getByLabel(/Trình duyệt không cho phép sao chép tự động/)).toHaveValue(/\/so-sanh\?ids=/);
