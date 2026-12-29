@@ -51,3 +51,17 @@ test("setup suggestions use existing products, preserve order and skip missing e
  assert.ok(resolveSetup(first,[]).every(slot=>slot.options.length===0));
  assert.deepEqual(appendSetupSaved(["a","b"],["b","c","d","d"],3),{ids:["a","b","c"],added:1,overflow:1});
 });
+
+import {normalizeSiteUrl,canIndexCatalog} from "../src/lib/config.ts";
+test("indexing requires configured data and a valid HTTPS origin",()=>{
+ assert.equal(normalizeSiteUrl(" https://pickora.example/ "),"https://pickora.example");
+ assert.equal(normalizeSiteUrl("http://localhost:3000"),"http://localhost:3000");
+ assert.equal(normalizeSiteUrl("https://name:secret@pickora.example"),null);
+ assert.equal(normalizeSiteUrl("https://pickora.example/some-path"),null);
+ assert.equal(normalizeSiteUrl("javascript:alert(1)"),null);
+ assert.equal(normalizeSiteUrl("http://pickora.example"),null);
+ assert.equal(canIndexCatalog("true",true,"https://pickora.example"),true);
+ assert.equal(canIndexCatalog("true",false,"https://pickora.example"),false);
+ assert.equal(canIndexCatalog("true",true,"http://localhost:3000"),false);
+ assert.equal(canIndexCatalog("false",true,"https://pickora.example"),false);
+});

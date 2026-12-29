@@ -68,3 +68,7 @@ Khi tạo nội dung, slug tự gợi ý theo tên/tiêu đề tiếng Việt v�
 ### Gợi ý bộ phụ kiện
 
 Trang `/goi-y` có ba hồ sơ nhu cầu: tại nhà, làm việc di động, họp online. Mỗi nhóm có mục đích, lựa chọn thay thế từ danh mục đã xuất bản, kiểm tra tương thích và tùy chọn bỏ qua. Lưu các món được chọn vào danh sách cục bộ tối đa 30, không cần tài khoản và không thực hiện mua hàng.
+
+### An toàn phát hành
+
+Cookie quản trị chỉ dùng phía server (HttpOnly, SameSite=Lax, Secure trên HTTPS/Vercel). Tuyến quản trị không cache và noindex; proxy làm mới JWT theo [hướng dẫn SSR của Supabase](https://supabase.com/docs/guides/auth/server-side/creating-a-client), còn mọi thao tác đặc quyền vẫn xác thực user và quyền trong DB. Site có header chống nhúng iframe, MIME sniffing và giới hạn các quyền trình duyệt không dùng. Indexing chỉ có hiệu lực khi bật cờ, kết nối Supabase và cấu hình origin HTTPS hợp lệ; demo luôn noindex.
