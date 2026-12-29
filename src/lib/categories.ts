@@ -1,0 +1,9 @@
+import type { Category } from "./catalog-types";
+export interface CategoryInfo {slug:string;name:Category;subtitle:string;description:string;tips:string[]}
+export const CATEGORY_INFO:CategoryInfo[]=[
+ {slug:"ban-phim-chuot",name:"Bàn phím & chuột",subtitle:"Gõ, điều hướng, làm việc nhiều giờ",description:"Chọn bàn phím và chuột theo bàn tay, thói quen phím tắt và không gian làm việc thay vì chỉ dựa vào thương hiệu hoặc đèn RGB.",tips:["Kiểm tra kích thước tay và bố cục bàn phím.","Xem loại kết nối và hệ điều hành hỗ trợ.","Ưu tiên cảm giác sử dụng và độ ồn phù hợp."]},
+ {slug:"goc-lam-viec",name:"Góc làm việc",subtitle:"Gọn bàn, sáng hơn, dễ sử dụng",description:"Sắp xếp bàn làm việc sao cho thuận tiện, có đủ chỗ thao tác và dễ bảo trì. Bắt đầu bằng những món giải quyết vấn đề thực tế của bạn.",tips:["Đo chiều rộng, chiều sâu và khoảng trống bàn.","Nếu nâng laptop, tính thêm bàn phím và chuột rời.","Kiểm tra ánh sáng, ổ cắm và vị trí dây điện."]},
+ {slug:"ket-noi-sac",name:"Kết nối & sạc",subtitle:"Hub, cổng kết nối và nguồn điện",description:"Thiết bị giống cổng kết nối chưa chắc giống chức năng. Hiểu khả năng của laptop và các thiết bị cần kết nối trước khi chọn hub hoặc sạc.",tips:["Đối chiếu cổng USB-C và khả năng xuất hình.","Kiểm tra công suất từng cổng khi dùng đồng thời.","Xem đúng chuẩn cáp, độ phân giải và tần số quét."]},
+ {slug:"am-thanh",name:"Âm thanh",subtitle:"Họp, học và tập trung",description:"Tai nghe phù hợp cho công việc phải cân bằng độ thoải mái khi đeo, microphone và kết nối với thiết bị bạn dùng hằng ngày.",tips:["Phân biệt chống ồn tai nghe với lọc ồn micro.","Xem bản ghi thử micro trong môi trường tương tự.","Kiểm tra kết nối, pin và độ thoải mái khi đeo kính."]}
+];
+export const categoryBySlug=(slug:string)=>CATEGORY_INFO.find(c=>c.slug===slug);

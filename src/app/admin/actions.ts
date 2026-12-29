@@ -22,7 +22,7 @@ export async function signIn(form:FormData){
 export async function signOut(){if(isSupabaseConfigured){const client=await createAdminClient();await client.auth.signOut()}redirect("/admin/login")}
 async function requireAdmin(){const state=await adminState();if(state.kind!=="allowed")redirect("/admin");return state.client;}
 function savePath(kind:"san-pham"|"bai-viet",id:string){return "/admin/"+kind+"/"+encodeURIComponent(id);}
-function refreshCatalog(){updateTag("catalog");revalidatePath("/");revalidatePath("/da-luu");revalidatePath("/san-pham/[slug]","page");revalidatePath("/bai-viet/[slug]","page");revalidatePath("/admin")}
+function refreshCatalog(){updateTag("catalog");revalidatePath("/");revalidatePath("/da-luu");revalidatePath("/danh-muc/[slug]","page");revalidatePath("/san-pham/[slug]","page");revalidatePath("/bai-viet/[slug]","page");revalidatePath("/admin")}
 export async function saveProduct(existingId:string,form:FormData){
  const client=await requireAdmin();
  const path=savePath("san-pham",existingId);

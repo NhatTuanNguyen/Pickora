@@ -7,9 +7,9 @@ import { Input } from "@/components/ui/input";
 import { CATEGORIES, filterProducts, toggleSelection,hasEvidence, type Category, type Product } from "@/lib/catalog-types";
 import { useComparison } from "@/lib/use-stored-ids";
 import { ProductCard } from "./product-card";
-export function CatalogExplorer({products}:{products:Product[]}){
+export function CatalogExplorer({products,initialCategory="Tất cả",lockCategory=false}:{products:Product[];initialCategory?:Category|"Tất cả";lockCategory?:boolean}){
  const [query,setQuery]=useState("");
- const [category,setCategory]=useState<Category|"Tất cả">("Tất cả");
+ const [category,setCategory]=useState<Category|"Tất cả">(initialCategory);
  const [storedChosen,setStoredChosen]=useComparison();
  const chosen=storedChosen.filter(id=>products.some(p=>p.id===id));
  const setChosen=(update:(previous:string[])=>string[])=>setStoredChosen(previous=>update(previous.filter(id=>products.some(p=>p.id===id))));
@@ -17,20 +17,20 @@ export function CatalogExplorer({products}:{products:Product[]}){
  const dialog=useRef<HTMLDialogElement>(null);
  const result=useMemo(()=>filterProducts(products,query,category).filter(p=>!verifiedOnly||hasEvidence(p)),[products,query,category,verifiedOnly]);
  const picks=chosen.map(id=>products.find(p=>p.id===id)).filter((p):p is Product=>Boolean(p));
- return <section id="catalog" aria-labelledby="catalog-title" className="scroll-mt-32 py-12 sm:py-16">
+ return <section id="catalog" aria-labelledby="catalog-title" className="py-8 sm:py-12">
  <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
   <div><p className="mb-1 text-xs font-bold uppercase tracking-[.16em] text-accent">Khám phá theo nhu cầu</p><h2 id="catalog-title" className="text-3xl font-extrabold sm:text-4xl">Chọn món đồ phù hợp</h2><p className="mt-2 text-sm text-subtle sm:text-base">Tiêu chí rõ ràng, không chỉ chạy theo mức giá.</p></div>
   <div className="relative w-full sm:w-[290px]"><Search className="absolute left-3.5 top-3.5 text-subtle" size={18}/><Input type="search" aria-label="Tìm phụ kiện" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Tìm bàn phím, hub..." className="pl-10" /></div>
  </div>
  <div className="rounded-2xl border border-line bg-white p-3 sm:p-4">
- <div className="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Danh mục sản phẩm">
+ {!lockCategory&&<div className="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Danh mục sản phẩm">
   <SlidersHorizontal size={18} className="mx-1 shrink-0 text-subtle"/>
   {(["Tất cả",...CATEGORIES] as const).map(c=><button key={c} type="button" aria-pressed={category===c} onClick={()=>setCategory(c)} className={"min-h-10 shrink-0 rounded-lg px-3 text-xs font-semibold transition-colors sm:px-4 sm:text-sm "+(category===c?"bg-ink text-white":"bg-muted text-subtle hover:text-ink")}>{c}</button>)}
- </div>
+ </div>}
  <label className="mt-3 flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={verifiedOnly} onChange={e=>setVerifiedOnly(e.target.checked)}/>Chỉ mẫu có nguồn thông tin</label>
  <div className="mt-3 flex justify-between gap-4 border-t border-line pt-3 text-xs text-subtle"><span aria-live="polite">{result.length} kết quả</span><span className="text-right">Giá là ngân sách dự kiến, cần kiểm tra tại shop.</span></div></div>
  {result.length?<div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">{result.map(p=><ProductCard key={p.id} product={p} selected={chosen.includes(p.id)} disabled={chosen.length===3} onToggle={()=>setChosen(v=>toggleSelection(v,p.id))}/>)}</div>:
-  <div className="my-4 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-white p-10 text-center"><PackageOpen size={36} className="text-subtle"/><h3 className="text-lg font-bold">Không tìm thấy phụ kiện</h3><p className="text-sm text-subtle">Thử từ khóa ngắn hơn hoặc đổi danh mục.</p><Button variant="outline" onClick={()=>{setQuery("");setCategory("Tất cả");setVerifiedOnly(false)}}>Xóa bộ lọc</Button></div>}
+  <div className="my-4 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-white p-10 text-center"><PackageOpen size={36} className="text-subtle"/><h3 className="text-lg font-bold">Không tìm thấy phụ kiện</h3><p className="text-sm text-subtle">Thử từ khóa ngắn hơn hoặc đổi danh mục.</p><Button variant="outline" onClick={()=>{setQuery("");setCategory(initialCategory);setVerifiedOnly(false)}}>Xóa bộ lọc</Button></div>}
  {picks.length>0&&<aside className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-24px)] max-w-xl -translate-x-1/2 items-center gap-2 rounded-2xl border border-line bg-white p-3 shadow-2xl sm:gap-3 sm:p-4">
   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-accent"><Scale size={20}/></span><div className="flex-1"><p className="text-sm font-bold">{picks.length}/3 đã chọn</p><p className="text-xs text-subtle">So sánh tiêu chí</p></div><Button variant="ghost" size="sm" onClick={()=>setChosen(()=>[])}>Bỏ chọn</Button><Button variant="accent" disabled={picks.length<2} onClick={()=>dialog.current?.showModal()}>So sánh</Button></aside>}
  <dialog ref={dialog} aria-labelledby="compare-title" onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}} className="m-auto max-h-[90dvh] w-[calc(100%-24px)] max-w-5xl overflow-auto rounded-2xl border border-line bg-white p-4 shadow-2xl backdrop:bg-ink/60 sm:p-6">

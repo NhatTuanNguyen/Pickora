@@ -50,7 +50,7 @@ Import repo Pickora vào một project Vercel mới (không phải ViVu). Framew
 - Tạo link từ Shopee Affiliate chính thức, gắn vào admin. Link phải dùng HTTPS đúng miền Shopee và có nguồn thông tin đã đối chiếu, link chưa có mã được ghi rõ là tìm kiếm thông thường.
 - Không tự nhận đã kiểm thử sản phẩm, bịa giá, review, rating hoặc doanh thu. Ngân sách mẫu không phải giá bán.
 - Chỉ nhập nguồn/ảnh có quyền sử dụng; MVP dùng minh họa SVG do dự án tự tạo. Admin có thể tải ảnh JPG/PNG/WebP có quyền sử dụng (tối đa 2 MB). Server giải mã, tạo WebP và giảm kích thước; ảnh được lưu trong bucket công khai của Pickora. Không tải ảnh cá nhân/tài liệu nhạy cảm. Ảnh cũ không tự xóa khi thay ảnh; chỉ dọn file mới nếu đã xác nhận bản ghi không tham chiếu file sau lỗi. Nếu không xác minh được, giữ ảnh để tránh mất dữ liệu.
-- Site có disclosure, metadata, canonical, sitemap và robots. Default noindex. Xem `docs/product-roadmap.md`.
+- Site có disclosure, metadata, canonical, sitemap, robots và các trang danh mục có URL riêng, hướng dẫn lựa chọn và bài liên quan. Default noindex. Xem `docs/product-roadmap.md`.
 
 ## Quyền riêng tư
 Khách đọc/so sánh không cần login, không lưu thông tin cá nhân. Danh sách đã lưu lưu localStorage (tối đa 30 mục), lựa chọn so sánh lưu sessionStorage (tối đa 3), không gửi lên server. Admin quản trị có session cookie Supabase, role server và policy DB. Không có analytics bên thứ ba hay tracking cá nhân trong MVP.

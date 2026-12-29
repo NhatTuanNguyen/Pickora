@@ -53,3 +53,30 @@ test("saved list persists and comparison survives navigation",async({page})=>{
  await expect(page.getByText("1/3 đã chọn")).toBeVisible();
  await page.getByRole("button",{name:"Bỏ chọn"}).click();
 });
+
+test("category navigation is deep-linkable and preserves comparison",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("link",{name:/Bàn phím & chuột.*4 lựa chọn/}).click();
+ await expect(page).toHaveURL(/\/danh-muc\/ban-phim-chuot/);
+ await expect(page.getByRole("heading",{name:"Bàn phím & chuột",exact:true})).toBeVisible();
+ await expect(page.getByText("4 kết quả")).toBeVisible();
+ await page.getByText("3 điều cần kiểm tra trước khi mua").click();
+ await expect(page.getByText("Kiểm tra kích thước tay và bố cục bàn phím.")).toBeVisible();
+ await page.getByText("3 điều cần kiểm tra trước khi mua").click();
+ await page.getByRole("button",{name:"So sánh Logitech Signature M650"}).click();
+ await page.getByRole("link",{name:"Kết nối & sạc",exact:true}).click();
+ await expect(page.getByText("3 kết quả")).toBeVisible();
+ await page.getByRole("button",{name:"So sánh Hub USB-C đa cổng"}).click();
+ await page.getByRole("button",{name:"So sánh",exact:true}).click();
+ await expect(page.getByRole("columnheader",{name:"Logitech Signature M650"})).toBeVisible();
+});
+test("compact homepage remains responsive at common widths",async({page},testInfo)=>{
+ test.skip(testInfo.project.name!=="desktop","Desktop resizes the viewport in this test");
+ await page.goto("/");
+ for(const width of [320,375,390,430,768,1280]){
+  await page.setViewportSize({width,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await expect(page.getByRole("link",{name:"Tìm sản phẩm",exact:true})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Khám phá ngay"})).toBeVisible();
+ }
+});
