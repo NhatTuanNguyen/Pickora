@@ -23,10 +23,14 @@ npm.cmd run build
 npx.cmd playwright install chromium
 npm.cmd run test:e2e
 # Playwright tự khởi động bản production đã build.
+# Kiểm thử login, RLS app flow, tạo ảnh và xuất bản với Supabase giả lập local:
+npm.cmd run test:e2e:admin
 ```
 
+Lưu ý: test:e2e:admin tự build với mock Supabase trên localhost, không dùng tài khoản thật. Chạy lại npm run build với env phù hợp trước khi deploy hoặc chạy các E2E demo tiếp theo.
+
 ## Setup Supabase riêng cho Pickora (không dùng database ViVu)
-1. Tạo project Supabase mới, trong SQL Editor chạy file migration `supabase/migrations/20261229000100_initial_catalog.sql` **một lần**. Migration không xóa dữ liệu.
+1. Tạo project Supabase mới, trong SQL Editor chạy file các migration theo thứ tự trong `supabase/migrations/` **mỗi file một lần**. Migration 002 tạo bucket ảnh công khai, giới hạn 2 MB; không xóa dữ liệu.
 2. Có thể chạy `supabase/seed.sql` để thêm mẫu 8 loại phụ kiện, 3 mẫu cụ thể có nguồn hãng và 4 hướng dẫn; không ghi đè dữ liệu có sẵn.
 3. Authentication → Users → tạo tài khoản admin bằng email + password mạnh (không đưa mật khẩu vào Git). Vô hiệu hóa public signup nếu chỉ quản lý admin. Sao chép UUID đúng của tài khoản.
 4. SQL Editor cấp quyền cho **chính xác UUID** đó:
@@ -45,7 +49,7 @@ Import repo Pickora vào một project Vercel mới (không phải ViVu). Framew
 ## Affiliate và editorial
 - Tạo link từ Shopee Affiliate chính thức, gắn vào admin. Link phải dùng HTTPS đúng miền Shopee và có nguồn thông tin đã đối chiếu, link chưa có mã được ghi rõ là tìm kiếm thông thường.
 - Không tự nhận đã kiểm thử sản phẩm, bịa giá, review, rating hoặc doanh thu. Ngân sách mẫu không phải giá bán.
-- Chỉ nhập nguồn/ảnh có quyền sử dụng; MVP dùng minh họa SVG do dự án tự tạo. Tính năng upload ảnh sản phẩm thực tế qua Storage là bước tiếp theo.
+- Chỉ nhập nguồn/ảnh có quyền sử dụng; MVP dùng minh họa SVG do dự án tự tạo. Admin có thể tải ảnh JPG/PNG/WebP có quyền sử dụng (tối đa 2 MB). Server giải mã, tạo WebP và giảm kích thước; ảnh được lưu trong bucket công khai của Pickora. Không tải ảnh cá nhân/tài liệu nhạy cảm. Ảnh cũ không tự xóa khi thay ảnh; chỉ dọn file mới nếu đã xác nhận bản ghi không tham chiếu file sau lỗi. Nếu không xác minh được, giữ ảnh để tránh mất dữ liệu.
 - Site có disclosure, metadata, canonical, sitemap và robots. Default noindex. Xem `docs/product-roadmap.md`.
 
 ## Quyền riêng tư
