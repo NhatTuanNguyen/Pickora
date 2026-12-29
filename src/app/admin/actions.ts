@@ -88,10 +88,11 @@ export async function saveArticle(existingId:string,form:FormData):Promise<Edito
  if(result.error)return editorFailure(existingId==="new"?"Không thể tạo. Slug có thể đã tồn tại. Kiểm tra lại trước khi lưu.":conflictMessage);
  refreshCatalog();return {ok:true};
 }
-export async function setPublished(kind:"products"|"articles",id:string,published:boolean){
+export async function setPublished(kind:"products"|"articles",id:string,published:boolean,version:string){
  const client=await requireAdmin();
  if(!["products","articles"].includes(kind)||!slugSchema.safeParse(id).success||typeof published!=="boolean")redirect("/admin");
- const {error}=await client.from(kind).update({published,updated_at:new Date().toISOString()}).eq("id",id).select("id").single();
- if(error)redirect(errorUrl("/admin","Không thể thay đổi trạng thái."));
- refreshCatalog();redirect("/admin?success=status");
+ const tab="/admin?tab="+kind;
+ const {error}=await client.from(kind).update({published,updated_at:new Date().toISOString()}).eq("id",id).eq("updated_at",version).select("id").single();
+ if(error)redirect(tab+"&error="+encodeURIComponent("Không thể thay đổi trạng thái. Nội dung có thể đã được cập nhật; kiểm tra lại trước khi thử."));
+ refreshCatalog();redirect(tab+"&success=status");
 }

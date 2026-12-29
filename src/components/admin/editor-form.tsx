@@ -6,7 +6,7 @@ import { AlertCircle,LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { EditorResult } from "@/lib/admin-editor";
 
-export function EditorForm({action,saveLabel,successPath,children}:{action:(form:FormData)=>Promise<EditorResult>;saveLabel:string;successPath:string;children:ReactNode}){
+export function EditorForm({action,saveLabel,successPath,cancelPath="/admin",children}:{action:(form:FormData)=>Promise<EditorResult>;saveLabel:string;successPath:string;cancelPath?:string;children:ReactNode}){
  const router=useRouter();
  const formRef=useRef<HTMLFormElement>(null);
  const alertRef=useRef<HTMLDivElement>(null);
@@ -48,7 +48,7 @@ export function EditorForm({action,saveLabel,successPath,children}:{action:(form
   <fieldset disabled={status!=="idle"} className="grid min-w-0 gap-4 disabled:opacity-70">{children}</fieldset>
   <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
    <Button variant="accent" type="submit" disabled={status!=="idle"}>{status!=="idle"&&<LoaderCircle size={17} className="animate-spin"/>}{status==="saving"?"Đang lưu...":status==="saved"?"Đã lưu":saveLabel}</Button>
-   {status==="saving"?<Button type="button" variant="outline" disabled>Hủy</Button>:<Button variant="outline" asChild><Link href="/admin">{status==="saved"?"Về quản trị":"Hủy"}</Link></Button>}
+   {status==="saving"?<Button type="button" variant="outline" disabled>Hủy</Button>:<Button variant="outline" asChild><Link href={cancelPath}>{status==="saved"?"Về quản trị":"Hủy"}</Link></Button>}
    {status==="saving"&&<span role="status" className="text-xs text-subtle">Đang kiểm tra và lưu dữ liệu.</span>}
   </div>
  </form>

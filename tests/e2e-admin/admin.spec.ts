@@ -87,6 +87,7 @@ test("regular user denied, admin can create draft with photo and publish",async(
 test("article errors preserve input, edit and publish/hide; stale edits are rejected",async({page,context})=>{
  await login(page,"admin@example.test");
  await expect(page.getByRole("heading",{name:"Quản lý nội dung"})).toBeVisible();
+ await page.getByRole("button",{name:/Bài viết/}).click();
  await page.getByRole("link",{name:"Tạo bài viết"}).click();
  await page.getByLabel("Slug (VD: cach-chon-ban-phim)").fill("fixture-article");
  await page.getByLabel("Tiêu đề",{exact:true}).fill("Cẩm nang fixture thử nghiệm");
@@ -127,9 +128,52 @@ test("article errors preserve input, edit and publish/hide; stale edits are reje
  await stale.close();
  await page.goto("/bai-viet/fixture-article");
  await expect(page.getByRole("heading",{name:"Cẩm nang fixture đã sửa"})).toBeVisible();
- await page.goto("/admin");
+ await page.goto("/admin?tab=articles");
  await page.getByText("Cẩm nang fixture đã sửa",{exact:true}).locator("../..").getByRole("button",{name:"Ẩn"}).click();
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
  await page.goto("/bai-viet/fixture-article");
  await expect(page.getByRole("heading",{name:"Không tìm thấy trang."})).toBeVisible();
+});
+
+test("admin switches content tabs without route requests; search and filters remain independent",async({page,context})=>{
+ await login(page,"admin@example.test");
+ await expect(page.getByRole("heading",{name:"Danh sách sản phẩm"})).toBeVisible();
+ const routeRequests:string[]=[];
+ page.on("request",request=>{
+  const url=new URL(request.url());
+  if(request.method()==="GET"&&url.pathname.startsWith("/admin"))routeRequests.push(url.pathname);
+ });
+ await page.getByLabel("Tìm nội dung").fill("keychron");
+ await expect(page.getByText("Keychron V1 Max",{exact:true})).toBeVisible();
+ await expect(page.getByText("Logitech MX Master 3S",{exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:/Bài viết/}).click();
+ await expect(page.getByRole("heading",{name:"Danh sách bài viết"})).toBeVisible();
+ await expect(page.getByLabel("Tìm nội dung")).toHaveValue("");
+ await page.getByLabel("Tìm nội dung").fill("khong co ket qua xyz");
+ await expect(page.getByText("Không tìm thấy nội dung phù hợp.")).toBeVisible();
+ await page.getByRole("button",{name:/Sản phẩm/}).click();
+ await expect(page.getByLabel("Tìm nội dung")).toHaveValue("keychron");
+ await page.getByLabel("Lọc trạng thái nội dung").selectOption("no-source");
+ await expect(page.getByText("Không tìm thấy nội dung phù hợp.")).toBeVisible();
+ await page.getByRole("button",{name:"Xóa bộ lọc"}).click();
+ await expect(page.getByText("Logitech MX Master 3S",{exact:true})).toBeVisible();
+ expect(routeRequests).toEqual([]);
+ await page.setViewportSize({width:320,height:780});
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth===window.innerWidth)).toBe(true);
+ await page.getByRole("button",{name:/Bài viết/}).click();
+ await expect(page.getByLabel("Tìm nội dung")).toHaveValue("khong co ket qua xyz");
+ await expect(page).toHaveURL(/tab=articles/);
+ await page.reload();
+ await expect(page.getByRole("heading",{name:"Danh sách bài viết"})).toBeVisible();
+ await page.goto("/admin?tab=products");
+ const stale=await context.newPage();
+ await stale.goto("/admin?tab=products");
+ const row=page.getByText("Keychron V1 Max",{exact:true}).locator("../..");
+ await row.getByRole("button",{name:"Ẩn",exact:true}).click();
+ await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
+ await stale.getByText("Keychron V1 Max",{exact:true}).locator("../..").getByRole("button",{name:"Ẩn",exact:true}).click();
+ await expect(stale.getByRole("alert").filter({hasText:"Nội dung có thể đã được cập nhật"})).toBeVisible();
+ await page.getByText("Keychron V1 Max",{exact:true}).locator("../..").getByRole("button",{name:"Xuất bản",exact:true}).click();
+ await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
+ await stale.close();
 });
