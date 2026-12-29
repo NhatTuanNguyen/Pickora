@@ -35,3 +35,21 @@ test("no horizontal overflow",async({page})=>{
 });
 
 test("verified product discovery, source and disclosure",async({page})=>{await page.goto("/");await page.getByRole("checkbox",{name:"Chỉ mẫu có nguồn thông tin"}).check();await expect(page.getByText("3 kết quả")).toBeVisible();await page.getByRole("link",{name:"Anker 555 USB-C Hub (A8383)",exact:true}).click();await expect(page.getByRole("heading",{name:"Nguồn thông tin"})).toBeVisible();await expect(page.getByRole("link",{name:"Anker — trang sản phẩm"})).toHaveAttribute("href","https://www.anker.com/products/a8383");await expect(page.getByText(/chưa có mã affiliate/i)).toBeVisible()});
+
+test("saved list persists and comparison survives navigation",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("button",{name:"Lưu Hub USB-C đa cổng"}).click();
+ await page.getByRole("button",{name:"So sánh Hub USB-C đa cổng"}).click();
+ await page.getByRole("link",{name:"Hub USB-C đa cổng",exact:true}).click();
+ await expect(page.getByRole("button",{name:"Bỏ lưu Hub USB-C đa cổng"})).toBeVisible();
+ await page.getByRole("link",{name:"Đã lưu (1)"}).click();
+ await expect(page.getByRole("heading",{name:"Danh sách đã lưu."})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Hub USB-C đa cổng"})).toBeVisible();
+ await page.reload();
+ await expect(page.getByRole("heading",{name:"Hub USB-C đa cổng"})).toBeVisible();
+ await page.getByRole("button",{name:"Bỏ lưu Hub USB-C đa cổng"}).click();
+ await expect(page.getByRole("heading",{name:"Lưu lựa chọn bạn muốn cân nhắc"})).toBeVisible();
+ await page.getByRole("link",{name:"Khám phá phụ kiện",exact:true}).first().click();
+ await expect(page.getByText("1/3 đã chọn")).toBeVisible();
+ await page.getByRole("button",{name:"Bỏ chọn"}).click();
+});
