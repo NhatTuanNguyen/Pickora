@@ -72,3 +72,7 @@ Trang `/goi-y` có ba hồ sơ nhu cầu: tại nhà, làm việc di động, h�
 ### An toàn phát hành
 
 Cookie quản trị chỉ dùng phía server (HttpOnly, SameSite=Lax, Secure trên HTTPS/Vercel). Tuyến quản trị không cache và noindex; proxy làm mới JWT theo [hướng dẫn SSR của Supabase](https://supabase.com/docs/guides/auth/server-side/creating-a-client), còn mọi thao tác đặc quyền vẫn xác thực user và quyền trong DB. Site có header chống nhúng iframe, MIME sniffing và giới hạn các quyền trình duyệt không dùng. Indexing chỉ có hiệu lực khi bật cờ, kết nối Supabase và cấu hình origin HTTPS hợp lệ; demo luôn noindex.
+
+### Xem trước trước khi xuất bản
+
+Lưu nội dung dưới dạng bản nháp, tại danh sách quản trị chọn **Xem trước** hoặc mở bản đã lưu từ trình chỉnh sửa. Trang xem trước dùng cùng thành phần giao diện với trang công khai, nhưng yêu cầu quyền admin, không được index/cache và tắt nút mua/lưu của khách. Không làm thay đổi trạng thái xuất bản.

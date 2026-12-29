@@ -122,7 +122,8 @@ export function CatalogWorkspace({ products, articles, initialTab }: {
               </>}
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">
+            <Button variant="ghost" size="sm" className="min-h-11" asChild><Link prefetch={false} href={"/admin/xem-truoc/"+tab+"/"+row.id}>Xem trước</Link></Button>
             <Button variant="outline" size="sm" className="min-h-11" asChild><Link prefetch={false} href={(tab === "products" ? "/admin/san-pham/" : "/admin/bai-viet/") + row.id}>Chỉnh sửa <ChevronRight size={13} /></Link></Button>
             <form action={setPublished.bind(null, tab, row.id, !row.published, row.updatedAt)}><PublishButton published={row.published} /></form>
           </div>
