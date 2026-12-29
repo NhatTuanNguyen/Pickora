@@ -49,4 +49,4 @@ Import repo Pickora vào một project Vercel mới (không phải ViVu). Framew
 - Site có disclosure, metadata, canonical, sitemap và robots. Default noindex. Xem `docs/product-roadmap.md`.
 
 ## Quyền riêng tư
-Khách đọc/so sánh không cần login, không lưu thông tin cá nhân. Admin quản trị có session cookie Supabase, role server và policy DB. Không có analytics bên thứ ba hay tracking cá nhân trong MVP.
+Khách đọc/so sánh không cần login, không lưu thông tin cá nhân. Danh sách đã lưu lưu localStorage (tối đa 30 mục), lựa chọn so sánh lưu sessionStorage (tối đa 3), không gửi lên server. Admin quản trị có session cookie Supabase, role server và policy DB. Không có analytics bên thứ ba hay tracking cá nhân trong MVP.

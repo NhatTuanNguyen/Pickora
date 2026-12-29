@@ -5,11 +5,14 @@ import { Check, ChevronDown, Search, SlidersHorizontal, X, Scale, PackageOpen } 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CATEGORIES, filterProducts, toggleSelection,hasEvidence, type Category, type Product } from "@/lib/catalog-types";
+import { useComparison } from "@/lib/use-stored-ids";
 import { ProductCard } from "./product-card";
 export function CatalogExplorer({products}:{products:Product[]}){
  const [query,setQuery]=useState("");
  const [category,setCategory]=useState<Category|"Tất cả">("Tất cả");
- const [chosen,setChosen]=useState<string[]>([]);
+ const [storedChosen,setStoredChosen]=useComparison();
+ const chosen=storedChosen.filter(id=>products.some(p=>p.id===id));
+ const setChosen=(update:(previous:string[])=>string[])=>setStoredChosen(previous=>update(previous.filter(id=>products.some(p=>p.id===id))));
  const [verifiedOnly,setVerifiedOnly]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
  const result=useMemo(()=>filterProducts(products,query,category).filter(p=>!verifiedOnly||hasEvidence(p)),[products,query,category,verifiedOnly]);
@@ -29,7 +32,7 @@ export function CatalogExplorer({products}:{products:Product[]}){
  {result.length?<div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">{result.map(p=><ProductCard key={p.id} product={p} selected={chosen.includes(p.id)} disabled={chosen.length===3} onToggle={()=>setChosen(v=>toggleSelection(v,p.id))}/>)}</div>:
   <div className="my-4 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-white p-10 text-center"><PackageOpen size={36} className="text-subtle"/><h3 className="text-lg font-bold">Không tìm thấy phụ kiện</h3><p className="text-sm text-subtle">Thử từ khóa ngắn hơn hoặc đổi danh mục.</p><Button variant="outline" onClick={()=>{setQuery("");setCategory("Tất cả");setVerifiedOnly(false)}}>Xóa bộ lọc</Button></div>}
  {picks.length>0&&<aside className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-24px)] max-w-xl -translate-x-1/2 items-center gap-2 rounded-2xl border border-line bg-white p-3 shadow-2xl sm:gap-3 sm:p-4">
-  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-accent"><Scale size={20}/></span><div className="flex-1"><p className="text-sm font-bold">{picks.length}/3 đã chọn</p><p className="text-xs text-subtle">So sánh tiêu chí</p></div><Button variant="ghost" size="sm" onClick={()=>setChosen([])}>Bỏ chọn</Button><Button variant="accent" disabled={picks.length<2} onClick={()=>dialog.current?.showModal()}>So sánh</Button></aside>}
+  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-accent"><Scale size={20}/></span><div className="flex-1"><p className="text-sm font-bold">{picks.length}/3 đã chọn</p><p className="text-xs text-subtle">So sánh tiêu chí</p></div><Button variant="ghost" size="sm" onClick={()=>setChosen(()=>[])}>Bỏ chọn</Button><Button variant="accent" disabled={picks.length<2} onClick={()=>dialog.current?.showModal()}>So sánh</Button></aside>}
  <dialog ref={dialog} aria-labelledby="compare-title" onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}} className="m-auto max-h-[90dvh] w-[calc(100%-24px)] max-w-5xl overflow-auto rounded-2xl border border-line bg-white p-4 shadow-2xl backdrop:bg-ink/60 sm:p-6">
    <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-accent">Lựa chọn của bạn</p><h2 id="compare-title" className="mt-1 text-2xl font-bold sm:text-3xl">So sánh phụ kiện</h2></div><Button variant="outline" size="icon" aria-label="Đóng" onClick={()=>dialog.current?.close()}><X size={20}/></Button></div>
    <div className="mt-5 overflow-x-auto"><table className="min-w-[540px] w-full border-collapse text-left text-sm"><thead><tr className="bg-muted">{["Tiêu chí",...picks.map(p=>p.name)].map((s,i)=><th scope="col" key={i} className="p-3 align-top font-bold">{s}</th>)}</tr></thead><tbody>
