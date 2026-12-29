@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertCircle,ArrowLeft,Scale } from "lucide-react";
-import { getCatalog } from "@/lib/catalog";
+import { getComparisonProducts } from "@/lib/catalog";
 import { parseComparisonIds } from "@/lib/comparison-link";
 import { ComparisonTable } from "@/components/comparison-table";
 import { ShareComparison } from "@/components/share-comparison";
@@ -13,7 +13,7 @@ export const metadata:Metadata={title:"So sánh phụ kiện",description:"Đố
 export default async function ComparePage({searchParams}:{searchParams:Promise<{ids?:string|string[]}>}){
  const {ids}=await searchParams;
  const chosen=parseComparisonIds(ids);
- const {products}=await getCatalog();
+ const products=await getComparisonProducts(chosen);
  const picks=chosen.map(id=>products.find(p=>p.id===id)).filter((p):p is Product=>!!p);
  const missing=chosen.length-picks.length;
  return <main id="main" className="mx-auto min-h-[65vh] max-w-7xl px-4 py-6 sm:px-8 sm:py-10">

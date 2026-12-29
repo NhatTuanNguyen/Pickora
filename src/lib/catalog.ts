@@ -28,3 +28,17 @@ export const getCatalog=cache(async ():Promise<Catalog>=>{
 });
 export const getDemoProductIds=()=>sampleProducts.map(p=>p.id);
 export const getDemoArticleIds=()=>sampleArticles.map(a=>a.id);
+
+// A shared comparison needs current publication state, not a cached full catalog.
+// Fetch only the selected ids, using the anonymous role; no article query.
+export async function getComparisonProducts(ids:string[]):Promise<Product[]>{
+ if(!ids.length)return [];
+ if(!isSupabaseConfigured)return sampleProducts.filter(p=>ids.includes(p.id));
+ const client=createClient(supabaseUrl!,supabaseKey!,{
+  auth:{persistSession:false,autoRefreshToken:false},
+  global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}
+ });
+ const {data,error}=await client.from("products").select("payload").eq("published",true).in("id",ids);
+ if(error)throw new Error("Không thể tải bảng so sánh. Vui lòng thử lại.");
+ return (data??[]).flatMap(row=>{const result=productSchema.safeParse(row.payload);return result.success?[result.data]:[]});
+}

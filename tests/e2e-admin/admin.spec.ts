@@ -171,9 +171,15 @@ test("admin switches content tabs without route requests; search and filters rem
  const row=page.getByText("Keychron V1 Max",{exact:true}).locator("../..");
  await row.getByRole("button",{name:"Ẩn",exact:true}).click();
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
+ const publicPage=await context.newPage();
+ await publicPage.goto("/so-sanh?ids=keychron-v1-max,keychron-k2-v2-hot-swap");
+ await expect(publicPage.getByText("1 lựa chọn không còn hiển thị.")).toBeVisible();
  await stale.getByText("Keychron V1 Max",{exact:true}).locator("../..").getByRole("button",{name:"Ẩn",exact:true}).click();
  await expect(stale.getByRole("alert").filter({hasText:"Nội dung có thể đã được cập nhật"})).toBeVisible();
  await page.getByText("Keychron V1 Max",{exact:true}).locator("../..").getByRole("button",{name:"Xuất bản",exact:true}).click();
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
+ await publicPage.reload();
+ await expect(publicPage.getByRole("table").getByRole("columnheader",{name:"Keychron V1 Max",exact:true})).toBeVisible();
+ await publicPage.close();
  await stale.close();
 });
