@@ -2,14 +2,14 @@ import { test,expect } from "@playwright/test";
 test("search, filters, empty state, compare and detail",async({page})=>{
  await page.goto("/");
  await expect(page.getByRole("heading",{name:/Chọn đúng/})).toBeVisible();
- await expect(page.getByText("11 kết quả")).toBeVisible();
+ await expect(page.getByText("17 kết quả")).toBeVisible();
  await page.getByRole("searchbox",{name:"Tìm phụ kiện"}).fill("den ban");
  await expect(page.getByRole("heading",{name:"Đèn bàn hoặc đèn màn hình"})).toBeVisible();
  await page.getByRole("searchbox").fill("zzzz");
  await expect(page.getByRole("heading",{name:"Không tìm thấy phụ kiện"})).toBeVisible();
  await page.getByRole("button",{name:"Xóa bộ lọc"}).click();
  await page.getByRole("button",{name:"Kết nối & sạc",exact:true}).click();
- await expect(page.getByText("3 kết quả")).toBeVisible();
+ await expect(page.getByText("4 kết quả")).toBeVisible();
  await page.getByRole("button",{name:"So sánh Hub USB-C đa cổng"}).click();
  await page.getByRole("button",{name:"So sánh Bộ sạc đa cổng USB-C"}).click();
  await page.getByRole("button",{name:"So sánh",exact:true}).click();
@@ -34,7 +34,7 @@ test("no horizontal overflow",async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
 
-test("verified product discovery, source and disclosure",async({page})=>{await page.goto("/");await page.getByRole("checkbox",{name:"Chỉ mẫu có nguồn thông tin"}).check();await expect(page.getByText("3 kết quả")).toBeVisible();await page.getByRole("link",{name:"Anker 555 USB-C Hub (A8383)",exact:true}).click();await expect(page.getByRole("heading",{name:"Nguồn thông tin"})).toBeVisible();await expect(page.getByRole("link",{name:"Anker — trang sản phẩm"})).toHaveAttribute("href","https://www.anker.com/products/a8383");await expect(page.getByText(/chưa có mã affiliate/i)).toBeVisible()});
+test("verified product discovery, source and disclosure",async({page})=>{await page.goto("/");await page.getByRole("checkbox",{name:"Chỉ mẫu có nguồn thông tin"}).check();await expect(page.getByText("9 kết quả")).toBeVisible();await page.getByRole("link",{name:"Anker 555 USB-C Hub (A8383)",exact:true}).click();await expect(page.getByRole("heading",{name:"Nguồn thông tin"})).toBeVisible();await expect(page.getByRole("link",{name:"Anker — trang sản phẩm"})).toHaveAttribute("href","https://www.anker.com/products/a8383");await expect(page.getByText(/chưa có mã affiliate/i)).toBeVisible()});
 
 test("saved list persists and comparison survives navigation",async({page})=>{
  await page.goto("/");
@@ -56,16 +56,16 @@ test("saved list persists and comparison survives navigation",async({page})=>{
 
 test("category navigation is deep-linkable and preserves comparison",async({page})=>{
  await page.goto("/");
- await page.getByRole("link",{name:/Bàn phím & chuột.*4 lựa chọn/}).click();
+ await page.getByRole("link",{name:/Bàn phím & chuột.*6 lựa chọn/}).click();
  await expect(page).toHaveURL(/\/danh-muc\/ban-phim-chuot/);
  await expect(page.getByRole("heading",{name:"Bàn phím & chuột",exact:true})).toBeVisible();
- await expect(page.getByText("4 kết quả")).toBeVisible();
+ await expect(page.getByText("6 kết quả")).toBeVisible();
  await page.getByText("3 điều cần kiểm tra trước khi mua").click();
  await expect(page.getByText("Kiểm tra kích thước tay và bố cục bàn phím.")).toBeVisible();
  await page.getByText("3 điều cần kiểm tra trước khi mua").click();
  await page.getByRole("button",{name:"So sánh Logitech Signature M650"}).click();
  await page.getByRole("link",{name:"Kết nối & sạc",exact:true}).click();
- await expect(page.getByText("3 kết quả")).toBeVisible();
+ await expect(page.getByText("4 kết quả")).toBeVisible();
  await page.getByRole("button",{name:"So sánh Hub USB-C đa cổng"}).click();
  await page.getByRole("button",{name:"So sánh",exact:true}).click();
  await expect(page.getByRole("columnheader",{name:"Logitech Signature M650"})).toBeVisible();
@@ -79,4 +79,23 @@ test("compact homepage remains responsive at common widths",async({page},testInf
   await expect(page.getByRole("link",{name:"Tìm sản phẩm",exact:true})).toBeVisible();
   await expect(page.getByRole("link",{name:"Khám phá ngay"})).toBeVisible();
  }
+});
+
+
+test("model comparison displays aligned official specs and missing values",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("button",{name:"Bàn phím & chuột",exact:true}).click();
+ await page.getByRole("button",{name:"So sánh Keychron K2 (V2 Hot-swappable)"}).click();
+ await page.getByRole("button",{name:"So sánh Keychron V1 Max"}).click();
+ await page.getByRole("button",{name:"So sánh",exact:true}).click();
+ const table=page.getByRole("table");
+ await expect(table.getByText("Thông số từ hãng")).toBeVisible();
+ const row=table.getByRole("row").filter({has:page.getByRole("rowheader",{name:"Bố cục",exact:true})});
+ await expect(row.getByRole("cell",{name:"75%",exact:true})).toHaveCount(2);
+ await expect(table.getByRole("cell",{name:/2.4 GHz, Bluetooth/})).toBeVisible();
+ await expect(table.getByText("Chưa xác nhận / không áp dụng",{exact:true}).first()).toBeVisible();
+ await page.getByRole("button",{name:"Đóng"}).click();
+ await page.getByRole("link",{name:"Keychron V1 Max",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Thông số theo hãng"})).toBeVisible();
+ await expect(page.getByText("QMK/VIA / Keychron Launcher",{exact:true})).toBeVisible();
 });

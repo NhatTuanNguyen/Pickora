@@ -31,12 +31,12 @@ test("Pickora migration enforces public reads, admin writes and no role self esc
  await db.query("insert into storage.objects(bucket_id,name) values ('other',$1)",[imageName]);
  await db.exec("set role anon");
  assert.equal((await db.query("select count(*)::int as count from storage.objects")).rows[0].count,0);
- assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,11);
+ assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,17);
  await assert.rejects(db.exec("insert into public.products(id,payload) values('hack','{\"id\":\"hack\"}')"));
  await db.exec("reset role; set role authenticated");
  await db.query("select set_config('request.jwt.claim.sub',$1,false)",[user]);
  assert.equal((await db.query("select public.is_pickora_admin() as allowed")).rows[0].allowed,false);
- assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,11);
+ assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,17);
  assert.equal((await db.query("update public.products set published=false where id='hub' returning id")).rows.length,0);
  await assert.rejects(db.query("insert into public.pickora_admins(user_id) values ($1)",[user]));
  await assert.rejects(db.query("insert into storage.objects(bucket_id,name) values ('pickora-product-images',$1)",[imageName]));
@@ -47,11 +47,11 @@ test("Pickora migration enforces public reads, admin writes and no role self esc
  assert.equal((await db.query("select count(*)::int as count from storage.objects")).rows[0].count,1);
  assert.equal((await db.query("delete from storage.objects where bucket_id='pickora-product-images' returning id")).rows.length,1);
  assert.equal((await db.query("select public.is_pickora_admin() as allowed")).rows[0].allowed,true);
- assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,12);
+ assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,18);
  assert.equal((await db.query("update public.products set published=true where id='draft' returning id")).rows.length,1);
  await assert.rejects(db.exec("delete from public.products where id='hub'"));
  await assert.rejects(db.exec("insert into public.products(id,payload) values('wrong','{\"id\":\"other\"}')"));
  await db.exec("reset role; set role anon");
- assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,12);
+ assert.equal((await db.query("select count(*)::int as count from public.products")).rows[0].count,18);
  await db.close();
 });
