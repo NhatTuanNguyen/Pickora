@@ -65,3 +65,14 @@ test("indexing requires configured data and a valid HTTPS origin",()=>{
  assert.equal(canIndexCatalog("true",true,"http://localhost:3000"),false);
  assert.equal(canIndexCatalog("false",true,"https://pickora.example"),false);
 });
+
+import {collectExportRows,ExportChangedError,ExportLimitError} from "../src/lib/admin-export.ts";
+test("content export paginates consistently and refuses partial or oversized exports",async()=>{
+ const content=[1,2,3,4,5];
+ const calls:number[]=[];
+ assert.deepEqual(await collectExportRows(async(start,end)=>{calls.push(start);return {rows:content.slice(start,end+1),total:content.length}},2,10),content);
+ assert.deepEqual(calls,[0,2,4]);
+ await assert.rejects(collectExportRows(async()=>({rows:[1],total:11}),2,10),ExportLimitError);
+ await assert.rejects(collectExportRows(async start=>({rows:[1],total:start===0?3:4}),1,10),ExportChangedError);
+ await assert.rejects(collectExportRows(async()=>({rows:[],total:2}),2,10),ExportChangedError);
+});

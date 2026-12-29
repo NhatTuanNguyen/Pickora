@@ -9,12 +9,17 @@ async function login(page:import("@playwright/test").Page,email:string){
  await page.getByRole("button",{name:"Đăng nhập"}).click();
 }
 test("regular user denied, admin can create draft with photo and publish",async({page})=>{
+ const unauthorized=await page.request.get("/admin/xuat-du-lieu");
+ expect(unauthorized.status()).toBe(401);
  await login(page,"reader@example.test");
  await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
  await page.goto("/admin/san-pham/new");
  await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
  await page.goto("/admin/xem-truoc/products/hub");
  await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
+ const forbidden=await page.request.get("/admin/xuat-du-lieu");
+ expect(forbidden.status()).toBe(403);
+ expect(await forbidden.json()).toEqual({error:"Không có quyền quản trị."});
  await page.getByRole("button",{name:"Đăng xuất"}).click();
  await expect(page.getByRole("heading",{name:"Đăng nhập"})).toBeVisible();
  await login(page,"admin@example.test");
@@ -65,6 +70,20 @@ test("regular user denied, admin can create draft with photo and publish",async(
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
  const productRow=page.getByText("Fixture sản phẩm ảnh",{exact:true}).locator("../..");
  await expect(productRow.getByText(/Bản nháp/)).toBeVisible();
+ const exported=await page.request.get("/admin/xuat-du-lieu");
+ expect(exported.status()).toBe(200);
+ expect(exported.headers()["cache-control"]).toContain("no-store");
+ expect(exported.headers()["content-disposition"]).toContain("attachment");
+ const snapshot=await exported.json();
+ expect(Object.keys(snapshot).sort()).toEqual(["articles","exportedAt","products","schemaVersion"]);
+ expect(snapshot.schemaVersion).toBe(1);
+ expect(snapshot.products).toHaveLength(18);
+ expect(snapshot.articles).toHaveLength(6);
+ expect(snapshot.products.find((p:{id:string})=>p.id==="fixture-photo-product")?.published).toBe(false);
+ const downloadPromise=page.waitForEvent("download");
+ await page.getByRole("link",{name:"Tải dữ liệu JSON"}).click();
+ const download=await downloadPromise;
+ expect(download.suggestedFilename()).toMatch(/^pickora-content-\d{4}-\d{2}-\d{2}\.json$/);
  await productRow.getByRole("link",{name:"Xem trước",exact:true}).click();
  await expect(page.getByText("Xem trước · Bản nháp chưa xuất bản")).toBeVisible();
  await expect(page.getByRole("heading",{name:"Fixture sản phẩm ảnh",exact:true})).toBeVisible();

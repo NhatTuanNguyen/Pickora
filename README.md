@@ -76,3 +76,7 @@ Cookie quản trị chỉ dùng phía server (HttpOnly, SameSite=Lax, Secure tr�
 ### Xem trước trước khi xuất bản
 
 Lưu nội dung dưới dạng bản nháp, tại danh sách quản trị chọn **Xem trước** hoặc mở bản đã lưu từ trình chỉnh sửa. Trang xem trước dùng cùng thành phần giao diện với trang công khai, nhưng yêu cầu quyền admin, không được index/cache và tắt nút mua/lưu của khách. Không làm thay đổi trạng thái xuất bản.
+
+### Xuất dữ liệu và checklist phát hành
+
+Trong admin, chọn **Tải dữ liệu JSON** để sao lưu các hàng sản phẩm/bài viết kể cả bản nháp. Tệp không chứa tài khoản, mật khẩu hoặc file ảnh Storage; không phải backup hoàn chỉnh hay snapshot giao dịch. Chỉ quản trị viên được tải. Xem [hướng dẫn deploy, UAT và checklist thương mại hóa tiếng Việt](docs/launch-checklist-vi.md) trước khi đưa Pickora lên chạy.

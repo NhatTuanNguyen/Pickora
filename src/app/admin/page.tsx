@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ShieldAlert, Database, LogOut } from "lucide-react";
+import { ShieldAlert, Database, Download, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { adminState } from "@/lib/supabase/server";
 import { productLink, hasEvidence, type Product,type Article } from "@/lib/catalog-types";
@@ -27,7 +27,7 @@ export default async function Admin({searchParams}:{searchParams:Promise<{error?
  });
  const {error,success,tab}=await searchParams;
  return <main id="main" className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-7">
- <header className="flex items-center justify-between gap-3"><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-widest text-accent">Pickora Admin</p><h1 className="mt-1 text-2xl font-bold sm:text-4xl">Quản lý nội dung</h1><p className="mt-1 truncate text-sm text-subtle">{state.user.email}</p></div><form action={signOut} className="shrink-0"><Button variant="outline" className="px-3 sm:px-4" aria-label="Đăng xuất"><LogOut size={17}/><span className="hidden sm:inline">Đăng xuất</span></Button></form></header>
+ <header className="flex items-center justify-between gap-3"><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-widest text-accent">Pickora Admin</p><h1 className="mt-1 text-2xl font-bold sm:text-4xl">Quản lý nội dung</h1><p className="mt-1 truncate text-sm text-subtle">{state.user.email}</p><a href="/admin/xuat-du-lieu" download className="mt-2 inline-flex min-h-8 items-center gap-1.5 text-xs font-semibold text-accent underline underline-offset-2"><Download size={14}/>Tải dữ liệu JSON</a></div><form action={signOut} className="shrink-0"><Button variant="outline" className="px-3 sm:px-4" aria-label="Đăng xuất"><LogOut size={17}/><span className="hidden sm:inline">Đăng xuất</span></Button></form></header>
  {error&&<p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}{success&&<p role="status" className="mt-4 rounded-xl bg-green-50 p-3 text-sm text-green-800">Đã lưu thay đổi.</p>}
  <CatalogWorkspace products={products} articles={articles} initialTab={tab==="articles"||success==="article"?"articles":"products"}/>
  </main>
