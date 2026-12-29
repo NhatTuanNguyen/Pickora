@@ -13,6 +13,8 @@ test("regular user denied, admin can create draft with photo and publish",async(
  await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
  await page.goto("/admin/san-pham/new");
  await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
+ await page.goto("/admin/xem-truoc/products/hub");
+ await expect(page.getByRole("heading",{name:"Bạn không có quyền quản trị."})).toBeVisible();
  await page.getByRole("button",{name:"Đăng xuất"}).click();
  await expect(page.getByRole("heading",{name:"Đăng nhập"})).toBeVisible();
  await login(page,"admin@example.test");
@@ -63,6 +65,12 @@ test("regular user denied, admin can create draft with photo and publish",async(
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
  const productRow=page.getByText("Fixture sản phẩm ảnh",{exact:true}).locator("../..");
  await expect(productRow.getByText(/Bản nháp/)).toBeVisible();
+ await productRow.getByRole("link",{name:"Xem trước",exact:true}).click();
+ await expect(page.getByText("Xem trước · Bản nháp chưa xuất bản")).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Fixture sản phẩm ảnh",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Nút mua (xem trước)"}).first()).toBeDisabled();
+ await expect(page.getByRole("link",{name:"Tìm trên Shopee"})).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Lưu Fixture sản phẩm ảnh"})).toHaveCount(0);
  await page.goto("/san-pham/fixture-photo-product");
  await expect(page.getByRole("heading",{name:"Không tìm thấy trang."})).toBeVisible();
  await page.goto("/admin");
@@ -133,7 +141,13 @@ test("article errors preserve input, edit and publish/hide; stale edits are reje
  await expect(page.getByText("Đã lưu thay đổi.")).toBeVisible();
  const draftRow=page.getByText("Cẩm nang fixture thử nghiệm",{exact:true}).locator("../..");
  await expect(draftRow.getByText(/Bản nháp/)).toBeVisible();
- await draftRow.getByRole("link",{name:"Chỉnh sửa"}).click();
+ await draftRow.getByRole("link",{name:"Xem trước",exact:true}).click();
+ await expect(page.getByText("Xem trước · Bản nháp chưa xuất bản")).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Cẩm nang fixture thử nghiệm",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Phần mở rộng"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Hub USB-C đa cổng",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Lưu Hub USB-C đa cổng",exact:true})).toHaveCount(0);
+ await page.getByRole("link",{name:"Chỉnh sửa bản đã lưu"}).click();
  await expect(page.getByRole("heading",{name:"Chỉnh sửa bài viết"})).toBeVisible();
  await expect(page.getByRole("checkbox",{name:"Chọn Hub USB-C đa cổng",exact:true})).toBeChecked();
  await expect(page.getByLabel("Tiêu đề mục 1")).toHaveValue("Phần mở rộng");
